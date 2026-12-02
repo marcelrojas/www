@@ -54,17 +54,21 @@ export default defineConfig({
     enabled: false
   },
 
-  integrations: [mdx(), sitemap({
-    i18n: {
-      defaultLocale: 'en',
-      locales: {
-        en: 'en-US',
-        es: 'es-VE'
+  integrations: [
+    mdx(),
+    sitemap({
+      i18n: {
+        defaultLocale: 'en',
+        locales: {
+          en: 'en-US',
+          es: 'es-VE'
+        },
       },
-    },
-  }), partytown({
-    config: {
-      forward: ['dataLayer.push', 'gtag']
-    },
-  }),
+    }),
+    partytown({
+      config: {
+        forward: ['dataLayer.push', 'gtag']
+      },
+    }),
+  ],
 });
