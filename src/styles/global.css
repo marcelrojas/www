@@ -54,7 +54,7 @@
     accent-color: var(--accent);
     background-color: var(--background-primary);
     -webkit-tap-highlight-color: transparent;
-    
+
     &:not([dir=rtl]) {
       --r-sk-start: left;
       --r-sk-end: right;
@@ -122,7 +122,7 @@
     }
 
     &:link {
-      
+
     }
 
     &:visited {
@@ -139,7 +139,7 @@
     }
 
     &:local-link {
-      
+
     }
 
     &[aria-disabled="true"] {
@@ -481,18 +481,17 @@
     color: inherit;
     position: relative;
 
-    &:where(h2, h3, h4, h5, h6) a::before {
+    &::before {
       content: "#";
       position: absolute;
-
       left: -1.2em;
       color: var(--accent);
       opacity: 0;
       transition: opacity 0.2s ease-in-out;
+    }
 
-      & a:hover::before {
-        opacity: 1;
-      }
+    & :hover {
+      opacity: 1;
     }
   }
 
@@ -544,7 +543,7 @@
   .theme-dark {
 
   }
-  
+
   .content {
     position: relative;
   }
@@ -852,7 +851,7 @@ mark {
   background-color: oklch(51.626% 0.19092 27.628);
   color: oklch(100% 0.00011 271.152);
 
-  &:is(::before, ::after) {
+  &::before, &::after {
     position: absolute;
     width: 1px;
     height: 1px;
@@ -883,7 +882,7 @@ i, em, cite, dfn {
 del, s {
   text-decoration: line-through solid;
   text-decoration-thickness: .1em;
-  
+
   &:is(::before, ::after) {
     clip-path: inset(100%);
     overflow: hidden;
@@ -979,9 +978,9 @@ table {
 
   & th {
     &[scope="row"] {
-    
+
     }
-  
+
     &[scope="col"] {
 
     }
@@ -1176,27 +1175,27 @@ input {
   }
 
   &:in-range {
-    
+
   }
 
   &:out-of-range {
-    
+
   }
 
   &:default {
-    
+
   }
 
   &:indeterminate {
-    
+
   }
 
   &:empty {
-    
+
   }
 
   &:checked {
-    
+
   }
 
   &:is([type="datetime-local"], [type="date"], [type="week"], [type="month"], [type="time"]) {
@@ -1219,7 +1218,7 @@ input {
   }
 
   :is([type="radio"], [type="checkbox"]) &[checked] {
-    
+
     &:default {
 
     }
@@ -1334,11 +1333,11 @@ hr {
 /* Show hover only on supported devices */
 @media (hover: hover) and (pointer: fine) {
   #globalheader > nav:nth-child(1) ul.language-selector li a:hover {
-    
+
   }
 
   #globalheader > nav:nth-child(2) ul li a:hover {
-    
+
   }
 }
 
