@@ -1,8 +1,2 @@
 packages:
   - '.'
-
-overrides:
-  '@astrojs/compiler-rs': '0.4.1'
-
-allowBuilds:
-  esbuild: true
