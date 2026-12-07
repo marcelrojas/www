@@ -34,18 +34,21 @@ const {
 } = Astro.props;
 ---
 
-<Layout title={title} description={description}>
+<Layout
+  title={title}
+  description={description}
+>
   <PageHeader screen_title={screen_title} />
 
   <section id="post-list" role="feed" aria-busy="false" aria-labelledby="posts-heading">
     <div class="content">
       <h2 id="posts-heading" class="section-heading">List of blog articles</h2>
       <p>{description}</p>
-      
+
       {Object.entries(byYear).map(([year, items]) => (
         <section aria-labelledby={`year-${year}`}>
           <h2 id={`year-${year}`}>{year}</h2>
-          
+
           {items.map(item => (
             <article class="post-item">
               <a href={item.href} target={item.external ? '_blank' : undefined} rel={item.external ? 'noopener noreferrer' : undefined}>
@@ -58,7 +61,7 @@ const {
           ))}
         </section>
       ))}
-      
+
     </div>
 
     <figure class="event">
@@ -73,7 +76,7 @@ const {
         </div>
       </figcaption>
     </figure>
-    
+
   </section>
 </Layout>
 
@@ -94,43 +97,43 @@ const {
       margin-right: auto;
       overflow-wrap: break-word;
       text-wrap: pretty;
-      
+
       & > p {
-        
+
       }
-      
+
       & > section {
-        
-        
+
+
         & > h2 {
-          
+
         }
-        
+
         & > article.post-item {
           position: relative;
           overflow: hidden;
           user-select: none;
           will-change: transform;
-          
+
           @starting-style {
             opacity: 0;
             transform: translateY(20px);
           }
-          
+
           &:focus-visible {
             outline: 2px solid var(--color-focus);
             outline-offset: 2px;
           }
-          
+
           & > a {
             color: inherit;
             display: block;
             padding: var(--spacing-06);
-            
+
             &:visited {
               color: var(--accent-visited);
             }
-            
+
             & > h3 {
               max-width: 300px;
               margin-bottom: var(--spacing-03);
@@ -142,7 +145,7 @@ const {
               box-orient: vertical;
               color: var(--label-primary);
             }
-            
+
             & > p.summary {
               margin-top: var(--spacing-02);
               margin-bottom: var(--spacing-04);
@@ -155,7 +158,7 @@ const {
               box-orient: vertical;
               color: var(--label-secondary);
             }
-            
+
             & > cite.publisher {
               margin-top: var(--spacing-04);
               font-family: var(--font-family-sans);

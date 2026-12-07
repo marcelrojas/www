@@ -59,16 +59,19 @@ function hrefFor(code: Locale): string {
           padding-inline: var(--spacing-02);
           font-size: var(--font-size-12);
           line-height: var(--font-leading-normal);
+          text-transform: uppercase;
           text-decoration: none;
+          color: var(--color-text-inverse);
 
           &:not([aria-current='page']) {
+            font-weight: var(--font-weight-regular);
             background-color: var(--background-primary);
             opacity: 0.75;
           }
 
           &[aria-current='page'] {
-            background-color: var(--background-secondary);
             font-weight: var(--font-weight-semibold);
+            background-color: var(--background-secondary);
           }
         }
       }

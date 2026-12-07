@@ -16,12 +16,15 @@ const {
 } = Astro.props;
 ---
 
-<Layout title={title} description={description}>
+<Layout
+  title={title}
+  description={description}
+>
   <PageHeader screen_title={screen_title} />
-  
+
   <section id="gallery" role="feed" aria-busy="false">
     <h2>Project gallery</h2>
-    
+
     <div class="content stage">
       {
         posts.map(post => (
@@ -49,12 +52,12 @@ const {
     padding-inline: var(--spacing-11);
     background-color: oklch(67.074% 0.19862 337.481);
     background-color: oklch(30.604% 0.11201 257.745);
-    
+
     & > h2 {
       margin-bottom: var(--spacing-05);
       text-align: center;
     }
-    
+
     & > div.content.stage {
       display: flex;
       flex-direction: row;
@@ -68,11 +71,11 @@ const {
       perspective: 1200px;
       overflow: scroll hidden;
       scroll-snap-type: x proximity;
-      
+
       & ::-webkit-scrollbar {
         display: none;
       }
-      
+
       & > article.item {
         display: flex;
         position: relative;
@@ -84,7 +87,7 @@ const {
         will-change: opacity, transform;
         user-select: none;
         scroll-snap-align: center;
-        
+
         @media screen and (width <= 480px) {
           --aspect-ratio: var(--aspect-);
         }
@@ -92,14 +95,14 @@ const {
         @media screen and (width > 480px) {
           --aspect-ratio: var(--aspect-widescreen);
         }
-        
+
         & > figure.media.album-art {
           width: 100%;
           height: 100%;
           position: absolute;
           inset: 0;
           overflow: hidden;
-            
+
           & > img {
             width: 100%;
             height: 100%;
@@ -107,7 +110,7 @@ const {
             object-position: center
           }
         }
-        
+
         & > a.overlay {
           position: absolute;
           left: var(--spacing-03);
@@ -117,7 +120,7 @@ const {
           padding: var(--spacing-04);
           display: flex;
           flex-direction: column;
-          
+
           & > span.headline {
             font-size: var(--font-size-20);
             font-weight: var(--font-weight-bold);

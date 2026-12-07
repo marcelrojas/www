@@ -1,14 +1,10 @@
 ---
 import Anchor from '@components/Anchor.astro';
-import Button from '@components/Button.astro';
 import {
-  EMAIL,
   SOCIAL_TWITTER,
   SOCIAL_INSTAGRAM,
   SOCIAL_YOUTUBE,
   SOCIAL_GITHUB,
-  SOCIAL_LINKEDIN,
-  SOCIAL_CONTRA,
   COPYRIGHT_NAME,
   COPYRIGHT_YEAR,
 } from '@src/types/consts';
@@ -42,12 +38,6 @@ const translatePath = useTranslatedPath(locale);
       <nav aria-label="Legal">
         <ul>
           <li>
-            <Anchor href={translatePath('/colophon')}>{t('footer.colophon')}</Anchor>
-          </li>
-          <li>
-            <Anchor href={translatePath('/impressum')}>{t('footer.impressum')}</Anchor>
-          </li>
-          <li>
             <Anchor rel="privacy-policy" href={translatePath('/privacy-policy')}>{t('footer.privacy')}</Anchor>
           </li>
         </ul>
@@ -63,10 +53,7 @@ const translatePath = useTranslatedPath(locale);
     footer#footer {
       contain: layout paint;
       content-visibility: auto;
-      /*z-index: var(--z-negative);*/
       user-select: none;
-      /*position: sticky;
-      bottom: 0;*/
 
       & > div.content {
         display: flex;
@@ -82,7 +69,7 @@ const translatePath = useTranslatedPath(locale);
         & a {
 
           &:hover {
-            
+
           }
 
           &:focus-visible {
@@ -92,11 +79,11 @@ const translatePath = useTranslatedPath(locale);
         }
 
         @media screen and (width <= 768px) {
-          
+
         }
 
         @media screen and (width > 768px) {
-          
+
         }
 
         & > nav.contact {

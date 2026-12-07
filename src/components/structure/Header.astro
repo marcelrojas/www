@@ -11,7 +11,23 @@ const translatePath = useTranslatedPath(locale);
 
 <header id="header">
   <div class="content">
-    <Anchor class="wordmark" href={translatePath('/')}>www.marcelrojas.net</Anchor>
+    <nav aria-label="Breadcrumb" class="brand-breadcrumb">
+      <ol class="breadcrumb-stack">
+        <li class="breadcrumb-root">
+          <Anchor class="wordmark" href={translatePath('/')} aria-label={`${SITE_TITLE} — Inicio`}>
+            {rootLabel}<span class="slash" aria-hidden="true">/</span>
+          </Anchor>
+          {parentSuffix && (
+            <Anchor href={parentPath} class="breadcrumb-parent">
+              {parentSuffix}
+            </Anchor>
+          )}
+        </li>
+        <li class="breadcrumb-current" aria-current="page">
+          <span>{resolvedCurrentPage}</span>
+        </li>
+      </ol>
+    </nav>
 
     <dl class="stats" aria-label="Status">
       <div class="stat">
