@@ -8,12 +8,12 @@ import partytown from '@astrojs/partytown';
 export default defineConfig({
   site: 'https://marcelrojas.net',
 
-  trailingSlash: 'never',
+  trailingSlash: 'ignore',
 
   output: 'static',
 
   build: {
-    format: 'file'
+    format: 'directory'
   },
 
   i18n: {

@@ -3,6 +3,7 @@ import Anchor from '@components/Anchor.astro';
 import Clock from '@components/decorators/Clock.astro';
 import NavBar from '@components/structure/NavBar.astro';
 import { useTranslations, useTranslatedPath } from '@src/i18n/useTranslations';
+import { SITE_TITLE } from '@src/types/consts';
 
 const locale = Astro.currentLocale ?? 'en';
 const t = useTranslations(locale);
