@@ -84,8 +84,21 @@ const { title, description, lang, pubDate, updatedDate, heroImage, editions = []
       font-style: italic
     }
 
-    p {
-      margin-bottom: 1em
+    & p {
+      margin-bottom: 1em;
+      color: hsl(0, 0%, 12%);
+
+      &:first-of-type {
+        margin-block-start: 0;
+      }
+
+      &:last-of-type {
+        margin-block-end: 32px;
+      }
+    }
+
+    p + p {
+      margin-top: 2lh;
     }
 
     .prose p {
@@ -105,7 +118,7 @@ const { title, description, lang, pubDate, updatedDate, heroImage, editions = []
       font-size: var(--font-size-12);
       letter-spacing: var(--font-tracking-wide);
       text-transform: uppercase;
-    
+
       & li {
         display: inline-flex;
         align-items: center;

@@ -1,20 +1,28 @@
 ---
 import Anchor from '@components/Anchor.astro';
+import LangPicker from '@components/LangPicker.astro';
 import Clock from '@components/decorators/Clock.astro';
-import NavBar from '@components/structure/NavBar.astro';
 import { useTranslations, useTranslatedPath } from '@src/i18n/useTranslations';
-import { SITE_TITLE } from '@src/types/consts';
 
 const locale = Astro.currentLocale ?? 'en';
 const t = useTranslations(locale);
-const translatePath = useTranslatedPath(locale);
 ---
 
 <header id="header">
   <div class="content">
-    <Anchor class="wordmark" href={translatePath('/')} aria-label={`${SITE_TITLE} — Inicio`}>
-      marcelrojas.net<span aria-hidden="true">/</span>
-    </Anchor>
+    <div class="identity-badge">
+      <svg
+        class="monogram-svg"
+        viewBox="0 0 28 28"
+        role="img"
+        aria-label="Marcel Rojas Monogram"
+        xmlns="http://www.w3.org/2000/svg"
+      >
+
+      </svg>
+      <p class="role-line">UI/UX Designer &amp; Frontend Developer</p>
+      <p class="meta-line">Anzoátegui, Venezuela</p>
+    </div>
 
     <dl class="stats" aria-label="Status">
       <div class="stat">
@@ -23,7 +31,7 @@ const translatePath = useTranslatedPath(locale);
       </div>
     </dl>
 
-    <NavBar />
+    <LangPicker />
   </div>
 </header>
 

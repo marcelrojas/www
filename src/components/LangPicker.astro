@@ -12,7 +12,6 @@ const { editions = [], isPost = false } = Astro.props;
 const currentLocale = (Astro.currentLocale as Locale | undefined) ?? getLangFromUrl(Astro.url);
 const translatePath = useTranslatedPath(currentLocale);
 
-// Strip active locale prefix (/es) and any trailing .html from pathname
 const basePath =
   Astro.url.pathname
     .replace(/^\/es(?=\/|$)/, '')
@@ -29,7 +28,7 @@ function hrefFor(code: Locale): string {
 }
 ---
 
-<nav aria-label="Language switcher" id="lang-picker">
+<nav id="lang-picker" aria-label="Language switcher">
   <ul>
     {(Object.entries(languages) as Array<[Locale, string]>).map(([code, label]) => (
       <li>
@@ -66,7 +65,6 @@ function hrefFor(code: Locale): string {
           &:not([aria-current='page']) {
             font-weight: var(--font-weight-regular);
             background-color: var(--background-primary);
-            opacity: 0.75;
           }
 
           &[aria-current='page'] {
