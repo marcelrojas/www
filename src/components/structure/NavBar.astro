@@ -40,22 +40,20 @@ const currentPath = Astro.url.pathname.replace(/\/$/, '') || '/';
       & > ul {
         display: flex;
         flex-wrap: wrap;
-        gap: var(--spacing-03, 12px);
+        gap: var(--spacing-03);
         list-style: none;
-        margin: 0;
-        padding: 0;
 
         & > li {
           width: fit-content;
 
           & > a {
-            padding-inline: var(--spacing-02, 8px);
+            padding-inline: var(--spacing-02);
             font-family: var(--font-family-sans);
-            font-size: var(--font-size-14, 0.875rem);
-            line-height: var(--font-leading-normal, 1.5);
+            font-size: var(--font-size-14);
+            line-height: var(--font-leading-normal);
 
             &[aria-current='page'] {
-              font-weight: var(--font-weight-semibold, 600);
+              font-weight: var(--font-weight-semibold);
               text-decoration: underline;
               text-underline-offset: 4px;
             }
