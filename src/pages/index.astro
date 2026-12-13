@@ -54,19 +54,16 @@ const {
     <aside aria-label="System specification" class="sys-note">
       <p>
         Static-first architecture. Zero runtime bloat.<br />
-        Inspect <a href="/colophon">/colophon</a> and <a href="/impressum">/impressum</a>.
+        Inspect <a href="/colophon">colophon</a> and <a href="/impressum">impressum</a>.
       </p>
     </aside>
   </section>
 
-  <section class="actions">
+  <section aria-labelledby="services-heading" class="column-services actions">
+    <h2 id="services-heading" class="section-heading dotted-divider">Services</h2>
+
     <Anchor href="/services">Explore all my services &amp; see how I work →</Anchor>
     <Anchor href={SOCIAL_CONTRA}>Hire me on Contra</Anchor>
-    <Button id="openCvDialog" type="button">Review full CV</Button>
-  </section>
-
-  <section aria-labelledby="services-heading" class="column-services">
-    <h2 id="services-heading" class="section-heading dotted-divider">Services</h2>
 
     <div aria-label="My purpose">
       <p>
@@ -75,33 +72,6 @@ const {
         <span class="sr-only">.</span>
       </p>
     </div>
-
-    <div>
-      <nav aria-label="My capabilities">
-        <div>
-          <span>
-            <span></span>
-            <span aria-hidden="true">.</span>
-          </span>
-        </div>
-
-        <div>
-          <span>
-            <span></span>
-            <span aria-hidden="true">.</span>
-          </span>
-        </div>
-
-        <div>
-          <span>
-            <span></span>
-            <span aria-hidden="true">.</span>
-          </span>
-        </div>
-
-        <Anchor href="/services">Know all my services and how I work</Anchor>
-      </nav>
-    </div>
   </section>
 
   <section aria-labelledby="portfolio-heading" class="column-portfolio">
@@ -109,7 +79,7 @@ const {
 
     <a
       href="/portfolio"
-      id="portfolio-2007"
+      id="portfolio-2026"
       class="portfolio-card"
       aria-label="Enter Portfolio 2007 - Character design showcase"
     >
@@ -177,16 +147,16 @@ const {
           <!-- Base oscura tipográfica -->
           <rect x="0" y="185" width="220" height="80" fill="var(--color-card-dark)" />
           <text x="12" y="232" fill="var(--color-text-inverse)" font-family="var(--font-sans)" font-weight="800" font-size="18" letter-spacing="0.5">
-            ENTER
+            Enter
           </text>
           <text x="12" y="253" fill="var(--color-text-inverse)" font-family="var(--font-sans)" font-weight="800" font-size="18" letter-spacing="0.5">
-            PORTFOLIO <tspan fill="var(--color-text-accent)">2007</tspan>
+            Portfolio <tspan fill="var(--color-text-accent)">2026</tspan>
           </text>
         </g>
       </svg>
     </a>
 
-    <Anchor href="#past-portfolio" class="archive-link">PAST PORTFOLIO FROM 2005-2006</Anchor>
+    <Anchor href="#past-portfolio" class="archive-link">Past portfolio from 20026-2027</Anchor>
   </section>
 
   <dialog id="cvDialog" aria-labelledby="cv-name" aria-describedby="cv-role">
