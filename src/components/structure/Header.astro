@@ -14,6 +14,8 @@ const t = useTranslations(locale);
       <svg
         class="monogram-svg"
         viewBox="0 0 28 28"
+        weight="28"
+        height="28"
         role="img"
         aria-label="Marcel Rojas Monogram"
         xmlns="http://www.w3.org/2000/svg"
@@ -45,8 +47,7 @@ const t = useTranslations(locale);
 
       & > div.content {
         display: flex;
-        flex-wrap: wrap;
-        align-items: center;
+        flex-flow: column;
         gap: 16px;
         border-bottom: var(--border-width-01) solid var(--border-color);
         padding-inline: 40px;
