@@ -1,6 +1,28 @@
 import { slugify } from './utils';
 
-export function generateJsonLd(options) {
+export interface JsonLdOptions {
+  title: string;
+  description: string;
+  url: string;
+  image: string;
+  datePublished: string;
+  dateModified?: string;
+  author: string;
+  siteName: string;
+  type?: string;
+}
+
+export interface FaqItem {
+  question: string;
+  answer: string;
+}
+
+export interface BreadcrumbItem {
+  name: string;
+  url: string;
+}
+
+export function generateJsonLd(options: JsonLdOptions): string {
   const {
     title,
     description,
@@ -10,78 +32,78 @@ export function generateJsonLd(options) {
     dateModified,
     author,
     siteName,
-    type = "BlogPosting"
+    type = 'BlogPosting',
   } = options;
 
   const jsonData = {
-    "@context": "https://schema.org",
-    "@graph": [
+    '@context': 'https://schema.org',
+    '@graph': [
       {
-        "@type": type,
-        "mainEntityOfPage": {
-          "@type": "WebPage",
-          "@id": url
+        '@type': type,
+        mainEntityOfPage: {
+          '@type': 'WebPage',
+          '@id': url,
         },
-        "headline": title,
-        "description": description,
-        "image": {
-          "@type": "ImageObject",
-          "url": image
+        headline: title,
+        description,
+        image: {
+          '@type': 'ImageObject',
+          url: image,
         },
-        "datePublished": datePublished,
-        "dateModified": dateModified,
-        "author": {
-          "@type": "Person",
-          "name": author,
-          "url": `${url}/author/${slugify(author)}`
+        datePublished,
+        dateModified,
+        author: {
+          '@type': 'Person',
+          name: author,
+          url: `${url}/author/${slugify(author)}`,
         },
-        "publisher": {
-          "@type": "Organization",
-          "name": siteName,
-          "logo": {
-            "@type": "ImageObject",
-            "url": `${url}/logo.png`
-          }
-        }
-      }
-    ]
+        publisher: {
+          '@type': 'Organization',
+          name: siteName,
+          logo: {
+            '@type': 'ImageObject',
+            url: `${url}/logo.png`,
+          },
+        },
+      },
+    ],
   };
 
-  return `<script type="application/ld+json">${JSON.stringify(jsonData)}</script>`;
+  return `<script type="application/ld+json">${serializeJsonLd(jsonData)}</script>`;
 }
 
-export function generateFaqJsonLd(faqs) {
+export function generateFaqJsonLd(faqs: FaqItem[]): string {
   const jsonData = {
-    "@context": "https://schema.org",
-    "@type": "FAQPage",
-    "mainEntity": faqs.map(faq => ({
-      "@type": "Question",
-      "name": faq.question,
-      "acceptedAnswer": {
-        "@type": "Answer",
-        "text": faq.answer
-      }
-    }))
+    '@context': 'https://schema.org',
+    '@type': 'FAQPage',
+    mainEntity: faqs.map((faq) => ({
+      '@type': 'Question',
+      name: faq.question,
+      acceptedAnswer: {
+        '@type': 'Answer',
+        text: faq.answer,
+      },
+    })),
   };
 
-  return `<script type="application/ld+json">${JSON.stringify(jsonData)}</script>`;
+  return `<script type="application/ld+json">${serializeJsonLd(jsonData)}</script>`;
 }
 
-export function generateBreadcrumbJsonLd(items) {
+export function generateBreadcrumbJsonLd(items: BreadcrumbItem[]): string {
   const jsonData = {
-    "@context": "https://schema.org",
-    "@type": "BreadcrumbList",
-    "itemListElement": items.map((item, index) => ({
-      "@type": "ListItem",
-      "position": index + 1,
-      "name": item.name,
-      "item": item.url
-    }))
+    '@context': 'https://schema.org',
+    '@type': 'BreadcrumbList',
+    itemListElement: items.map((item, index) => ({
+      '@type': 'ListItem',
+      position: index + 1,
+      name: item.name,
+      item: item.url,
+    })),
   };
 
-  return `<script type="application/ld+json">${JSON.stringify(jsonData)}</script>`;
+  return `<script type="application/ld+json">${serializeJsonLd(jsonData)}</script>`;
 }
 
 export function serializeJsonLd(data: unknown): string {
-  return JSON.stringify(data).replace(/</g, "\\u003c");
+  return JSON.stringify(data).replace(/</g, '\\u003c');
 }

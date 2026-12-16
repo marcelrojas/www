@@ -6,16 +6,362 @@ import Button from '@components/Button.astro';
 import {
   SITE_TITLE,
   EMAIL,
+  BOOKING_CAL,
   SOCIAL_LINKEDIN,
   SOCIAL_CONTRA,
-  SOCIAL_GITHUB,
-  SOCIAL_CSS_TRICKS
+  SOCIAL_CSS_TRICKS,
+  SUBDOMAIN_CURRICULUM,
+  SUBDOMAIN_SOUND,
 } from '@src/types/consts';
 
 const {
   encEmail = EMAIL,
   screen_title = 'Sobre mí',
-  description = 'Ingeniero de Diseño, Desarrollador de Software y Sistemas, Técnico de Hardware y Redes, Productor de Audio y Administrador multidiciplinario en Anzoátegui, Venezuela.',
+  description = 'Ingeniero de Diseño, Desarrollador de Software y Sistemas, Técnico de Hardware y Redes, Productor de Audio y Administrador multidisciplinario en Anzoátegui, Venezuela.',
 } = Astro.props;
 ---
 
+<Layout
+  title={`${SITE_TITLE} — Ingeniero de Diseño, Desarrollador de Sistemas y Administrador`}
+  description={description}
+  lang="es"
+>
+  <PageHeader screen_title={screen_title} />
+
+  <section aria-labelledby="about-heading" class="dotted-divider">
+    <h2 id="about-heading" class="section-heading">Sobre mí</h2>
+    <p>MARCELROJAS.NET es el portafolio en línea de Marcel Rojas, diseñador multidisciplinario y desarrollador web independiente.</p>
+    <dl>
+      <dt>Correo</dt>
+      <dd><Button id="clipboard-clipper" class="enc-email" type="button" data-enc={encEmail}>Copiar correo electrónico</Button></dd>
+      <dt>Música</dt>
+      <dd><Anchor href={SUBDOMAIN_SOUND}>sound.marcelrojas.net</Anchor></dd>
+      <dt>Currículum</dt>
+      <dd><Button as="button" command="show-modal" commandfor="cvDialog" class="audio_trigger">Ver CV completo</Button></dd>
+    </dl>
+  </section>
+
+  <section aria-labelledby="contact-heading" class="dotted-divider">
+    <h2 id="contact-heading" class="section-heading">Contacto</h2>
+    <p>
+      Por favor completa el formulario.<br />
+      Debes ingresar tu nombre y dirección de correo.
+    </p>
+    <Button data-tally-open="OQX9r8" data-tally-layout="modal" data-tally-overlay="1" data-tally-form-events-forwarding="1" class="badge audio_trigger">Llenar formulario</Button>
+
+    <aside aria-label="Especificación del sistema" class="sys-note">
+      <p>
+        Arquitectura estática. Cero sobrecarga en tiempo de ejecución.<br />
+        Explora el <a href="/colophon">colofón</a> y el <a href="/impressum">aviso legal</a>.
+      </p>
+    </aside>
+  </section>
+
+  <section aria-labelledby="services-heading" class="column-services actions">
+    <h2 id="services-heading" class="section-heading dotted-divider">Servicios</h2>
+
+    <Anchor href="/services">Explora todos mis servicios y mi forma de trabajo →</Anchor>
+    <Anchor href={SOCIAL_CONTRA}>Contrátame en Contra</Anchor>
+    <Anchor href={BOOKING_CAL}>Agendar una llamada</Anchor>
+
+    <div aria-label="Mi propósito">
+      <p>
+        <span aria-hidden="true" class="sr-only">Crear aplicaciones y sitios web</span>
+        <span aria-hidden="true">.</span>
+        <span class="sr-only">.</span>
+      </p>
+    </div>
+  </section>
+
+  <section aria-labelledby="portfolio-heading" class="column-portfolio">
+    <h2 id="portfolio-heading" class="section-heading dotted-divider">Portafolio</h2>
+
+    <a
+      href="/portfolio"
+      id="portfolio-2026"
+      class="portfolio-card"
+      aria-label="Entrar al Portafolio 2026 - Muestra de diseño"
+    >
+      <svg
+        class="card-artwork"
+        viewBox="0 0 220 265"
+        role="img"
+        aria-labelledby="card-svg-title-es card-svg-desc-es"
+        xmlns="http://www.w3.org/2000/svg"
+      >
+        <title id="card-svg-title-es">Entrar al Portafolio 2026</title>
+        <desc id="card-svg-desc-es">Ilustración de criaturas oscuras con bocas azules brillantes dentro de una tarjeta enmarcada.</desc>
+
+        <defs>
+          <pattern id="diag-stripes-es" width="6" height="6" patternTransform="rotate(45 0 0)" patternUnits="userSpaceOnUse">
+            <line x1="0" y1="0" x2="0" y2="6" stroke="oklab(0.90 0 0)" stroke-width="2" />
+          </pattern>
+          <radialGradient id="creature-grad-es" cx="35%" cy="30%" r="70%">
+            <stop offset="0%" stop-color="oklab(0.32 -0.01 -0.04)" />
+            <stop offset="65%" stop-color="oklab(0.16 -0.01 -0.02)" />
+            <stop offset="100%" stop-color="oklab(0.08 0 0)" />
+          </radialGradient>
+          <clipPath id="card-clip-es">
+            <rect x="0" y="0" width="220" height="265" rx="4" />
+          </clipPath>
+        </defs>
+
+        <g clip-path="url(#card-clip-es)">
+          <rect width="220" height="265" fill="oklab(0.97 0 0)" />
+          <rect width="220" height="140" fill="url(#diag-stripes-es)" />
+
+          <circle cx="195" cy="35" r="46" fill="url(#creature-grad-es)" />
+
+          <path d="M90 18 L82 6 M98 16 L96 3" stroke="oklab(0.18 0 0)" stroke-width="4" stroke-linecap="round" />
+          <circle cx="115" cy="72" r="56" fill="url(#creature-grad-es)" />
+          <circle cx="96" cy="36" r="2.8" fill="white" />
+          <circle cx="122" cy="42" r="2.8" fill="white" />
+          <rect x="98" y="45" width="18" height="10" rx="5" fill="var(--color-text-accent)" />
+          <path d="M101 49h12" stroke="white" stroke-width="2" stroke-dasharray="2 2" />
+
+          <circle cx="22" cy="135" r="52" fill="url(#creature-grad-es)" />
+          <circle cx="14" cy="98" r="2.5" fill="white" />
+          <circle cx="38" cy="100" r="2.5" fill="white" />
+          <rect x="18" y="106" width="16" height="9" rx="4.5" fill="var(--color-text-accent)" />
+          <path d="M21 110h10" stroke="white" stroke-width="1.8" stroke-dasharray="2 2" />
+
+          <circle cx="192" cy="132" r="58" fill="url(#creature-grad-es)" />
+          <circle cx="176" cy="96" r="2.8" fill="white" />
+          <circle cx="204" cy="88" r="2.8" fill="white" />
+          <rect x="186" y="98" width="17" height="10" rx="5" fill="var(--color-text-accent)" />
+
+          <circle cx="112" cy="155" r="58" fill="url(#creature-grad-es)" />
+          <circle cx="92" cy="112" r="2.8" fill="white" />
+          <circle cx="120" cy="112" r="2.8" fill="white" />
+          <rect x="96" y="118" width="20" height="11" rx="5.5" fill="var(--color-text-accent)" />
+          <path d="M99 123h14" stroke="white" stroke-width="2" stroke-dasharray="2 2" />
+
+          <rect x="0" y="185" width="220" height="80" fill="var(--color-card-dark)" />
+          <text x="12" y="232" fill="var(--color-text-inverse)" font-family="var(--font-sans)" font-weight="800" font-size="18" letter-spacing="0.5">
+            Entrar
+          </text>
+          <text x="12" y="253" fill="var(--color-text-inverse)" font-family="var(--font-sans)" font-weight="800" font-size="18" letter-spacing="0.5">
+            Portafolio <tspan fill="var(--color-text-accent)">2026</tspan>
+          </text>
+        </g>
+      </svg>
+    </a>
+
+    <Anchor href="/portfolio" class="archive-link">Archivo de portafolio 2026–2027</Anchor>
+  </section>
+
+  <dialog id="cvDialog" aria-labelledby="cv-name" aria-describedby="cv-role">
+    <article class="cv-container">
+      <header class="cv-header">
+        <h3 id="cv-name">Marcel Rojas</h3>
+        <p id="cv-role" class="role">Desarrollador Web, Diseñador UI/UX, Administrador y Creador Open Source</p>
+        <address class="contact-info">
+          <span>Anzoátegui, Venezuela</span> • <Anchor href={SOCIAL_LINKEDIN}>LinkedIn</Anchor>
+        </address>
+      </header>
+
+      <div class="cv-body">
+        <section>
+          <h4>Perfil</h4>
+          <p>Desarrollador y diseñador multidisciplinario enfocado en el ecosistema JAMstack, creando experiencias digitales rápidas, accesibles e interactivas. Con experiencia en arquitectura orientada a componentes y escritura técnica.</p>
+        </section>
+
+        <section>
+          <h4>Experiencia Técnica</h4>
+          <ul class="skills-list">
+            <li><strong>Lenguajes principales:</strong> JavaScript, TypeScript, HTML, CSS, C++, Python, Rust.</li>
+            <li><strong>Frameworks y librerías:</strong> Astro, Svelte, React, Vue, Next.js, Nuxt, Tailwind CSS, shadcn/ui.</li>
+            <li><strong>Plataformas y nube:</strong> Vercel, Cloudflare, GitHub, Netlify, Node.js (Hono, Fastify).</li>
+            <li><strong>Diseño y UI:</strong> Figma, Spline, Rive, Webflow, Framer.</li>
+          </ul>
+        </section>
+
+        <section>
+          <h4>Destacados y Contribuciones</h4>
+          <ul class="experience-list">
+            <li>
+              <strong>Escritor Técnico — <Anchor href={SOCIAL_CSS_TRICKS}>CSS-Tricks</Anchor></strong>
+              <p>Autor de 3 artículos técnicos enfocados en técnicas modernas de estilizado frontend y desarrollo web.</p>
+            </li>
+            <li>
+              <strong>Desarrollador Independiente — Contra</strong>
+              <p>Diseño y despliegue de aplicaciones web a medida, aprovechando meta-frameworks modernos y sistemas de diseño para distintos clientes.</p>
+            </li>
+          </ul>
+        </section>
+      </div>
+
+      <footer class="cv-footer">
+        <Anchor href={SUBDOMAIN_CURRICULUM}>Abrir versión imprimible del CV</Anchor>
+        <Button as="button" commandfor="cvDialog" command="close">Cerrar CV</Button>
+      </footer>
+    </article>
+  </dialog>
+</Layout>
+
+<style>
+  @layer components {
+    dl {
+      display: grid;
+      grid-template-columns: 4.5rem 1fr;
+      row-gap: var(--space-xs);
+      margin-block-start: var(--space-sm);
+
+      & dt {
+        font-weight: 600;
+        color: var(--color-text-primary);
+      }
+      & dd {
+        color: var(--color-text-secondary);
+        & a {
+          color: inherit;
+        }
+      }
+    }
+
+    dialog#cvDialog {
+      width: 100%;
+      max-width: 650px;
+
+      &::backdrop {
+        background: rgba(0, 0, 0, 0.6);
+        backdrop-filter: blur(4px);
+      }
+
+      & > article.cv-container {
+        padding: 2.5rem;
+        display: flex;
+        flex-direction: column;
+        gap: 2rem;
+        max-height: 85vh;
+        overflow-y: auto;
+
+        & header.cv-header {
+          padding-bottom: 1.5rem;
+
+          & h3 {
+            font-size: 2rem;
+            font-weight: 700;
+            line-height: 1.2;
+          }
+
+          p.role {
+            font-size: 1.125rem;
+            margin-top: 0.25rem;
+            font-weight: 500;
+          }
+
+          address.contact-info {
+            font-style: normal;
+            font-size: 0.875rem;
+            margin-top: 0.75rem;
+            display: flex;
+            gap: 0.5rem;
+            align-items: center;
+            flex-wrap: wrap;
+          }
+        }
+
+        & .cv-body {
+          display: flex;
+          flex-direction: column;
+          gap: 1.75rem;
+
+          & h4 {
+            font-size: 1.125rem;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+            margin-bottom: 0.75rem;
+            padding-bottom: 0.25rem;
+            display: inline-block;
+          }
+
+          & p {
+            font-size: 0.95rem;
+            line-height: 1.6;
+          }
+        }
+      }
+    }
+
+    .skills-list {
+      display: flex;
+      flex-direction: column;
+      gap: 0.5rem;
+      font-size: 0.95rem;
+    }
+
+    .experience-list {
+      display: flex;
+      flex-direction: column;
+      gap: 1.25rem;
+
+      & strong {
+        display: block;
+        font-size: 1rem;
+        margin-bottom: 0.25rem;
+      }
+    }
+
+    .cv-footer {
+      display: flex;
+      justify-content: flex-end;
+      gap: 1rem;
+      padding-top: 1rem;
+    }
+
+    .section-heading {
+      font-size: 0.75rem;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      color: var(--color-text-accent);
+      text-transform: uppercase;
+      margin-block-end: var(--space-sm);
+
+      &::before {
+        content: "+";
+        margin-inline-end: 0.15rem;
+      }
+    }
+
+    .dotted-divider {
+      border-block-end: 1px dotted var(--color-border-dotted);
+      padding-block-end: var(--space-md);
+      margin-block-end: var(--space-md);
+    }
+
+    a.portfolio-card {
+      background: var(--color-card-frame);
+      border: 1px solid var(--color-border-card);
+      border-radius: 0.35rem;
+      padding: 0.35rem;
+      box-shadow: 0 2px 6px oklab(0.18 0 0 / 0.06);
+      display: block;
+      transition: transform 200ms ease, box-shadow 200ms ease;
+
+      &:hover, &:focus-visible {
+        transform: translateY(-2px);
+        box-shadow: 0 6px 14px oklab(0.18 0 0 / 0.12);
+        text-decoration: none;
+      }
+
+      & .card-artwork {
+        inline-size: 100%;
+        block-size: auto;
+        display: block;
+        border-radius: 0.2rem;
+      }
+    }
+
+    a.archive-link {
+      display: inline-block;
+      margin-block-start: var(--space-sm);
+      font-size: 0.65rem;
+      letter-spacing: 0.03em;
+      color: var(--color-text-accent);
+      border-block-start: 1px dotted var(--color-border-dotted);
+      padding-block-start: var(--space-sm);
+      inline-size: 100%;
+    }
+  }
+</style>

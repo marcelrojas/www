@@ -32,11 +32,12 @@ interface Props {
 }
 
 const { title, description, lang } = Astro.props;
+const resolvedLang: 'en' | 'es' = lang === 'es' ? 'es' : 'en';
 ---
 
 <!doctype html>
 <html lang={lang} dir="auto">
-  <Head title={title} description={description} />
+  <Head title={title} description={description} lang={resolvedLang} />
   <body>
     <SkipLinks />
     <Header />

@@ -9,8 +9,9 @@ import {
   BOOKING_CAL,
   SOCIAL_LINKEDIN,
   SOCIAL_CONTRA,
-  SOCIAL_GITHUB,
-  SOCIAL_CSS_TRICKS
+  SOCIAL_CSS_TRICKS,
+  SUBDOMAIN_CURRICULUM,
+  SUBDOMAIN_SOUND,
 } from '@src/types/consts';
 
 const {
@@ -23,6 +24,7 @@ const {
 <Layout
   title={`${SITE_TITLE} — Design Engineer, Systems Developer & Administrator`}
   description={description}
+  lang="en"
 >
   <PageHeader screen_title={screen_title} />
 
@@ -33,7 +35,7 @@ const {
       <dt>E-mail</dt>
       <dd><Button id="clipboard-clipper" class="enc-email" type="button" data-enc={encEmail}>Copy email address</Button></dd>
       <dt>Music</dt>
-      <dd><Anchor href="/sound">marcelrojas.net/sound</Anchor></dd>
+      <dd><Anchor href={SUBDOMAIN_SOUND}>sound.marcelrojas.net</Anchor></dd>
       <dt>Curriculum</dt>
       <dd><Button as="button" command="show-modal" commandfor="cvDialog" class="audio_trigger">Review full CV</Button></dd>
     </dl>
@@ -60,6 +62,7 @@ const {
 
     <Anchor href="/services">Explore all my services &amp; see how I work →</Anchor>
     <Anchor href={SOCIAL_CONTRA}>Hire me on Contra</Anchor>
+    <Anchor href={BOOKING_CAL}>Schedule a call</Anchor>
 
     <div aria-label="My purpose">
       <p>
@@ -77,7 +80,7 @@ const {
       href="/portfolio"
       id="portfolio-2026"
       class="portfolio-card"
-      aria-label="Enter Portfolio 2007 - Character design showcase"
+      aria-label="Enter Portfolio 2026 - Character design showcase"
     >
       <svg
         class="card-artwork"
@@ -86,7 +89,7 @@ const {
         aria-labelledby="card-svg-title card-svg-desc"
         xmlns="http://www.w3.org/2000/svg"
       >
-        <title id="card-svg-title">Enter Portfolio 2007</title>
+        <title id="card-svg-title">Enter Portfolio 2026</title>
         <desc id="card-svg-desc">Illustration of dark round creatures with glowing blue mouths inside a framed card.</desc>
 
         <defs>
@@ -152,7 +155,7 @@ const {
       </svg>
     </a>
 
-    <Anchor href="#past-portfolio" class="archive-link">Past portfolio from 20026-2027</Anchor>
+    <Anchor href="/portfolio" class="archive-link">Portfolio showcase 2026–2027</Anchor>
   </section>
 
   <dialog id="cvDialog" aria-labelledby="cv-name" aria-describedby="cv-role">
@@ -185,7 +188,7 @@ const {
           <h4>Highlights & Contributions</h4>
           <ul class="experience-list">
             <li>
-              <strong>Technical Writer — CSS-Tricks</strong>
+              <strong>Technical Writer — <Anchor href={SOCIAL_CSS_TRICKS}>CSS-Tricks</Anchor></strong>
               <p>Authored and published 3 technical articles focusing on modern frontend styling techniques and web development paradigms.</p>
             </li>
             <li>
@@ -197,13 +200,11 @@ const {
       </div>
 
       <footer class="cv-footer">
-        <Anchor href="/cv">Open printable CV page</Anchor>
+        <Anchor href={SUBDOMAIN_CURRICULUM}>Open printable CV page</Anchor>
         <Button as="button" commandfor="cvDialog" command="close">Close CV</Button>
       </footer>
     </article>
   </dialog>
-
-  <audio class="hidden" loop src="/audio/beats.aac"></audio>
 </Layout>
 
 <style>
@@ -223,17 +224,6 @@ const {
         & a {
           color: inherit;
         }
-      }
-    }
-
-    section.intro-section {
-      padding: 2rem 0;
-
-      & .actions {
-        display: flex;
-        gap: 1rem;
-        margin-top: 1.5rem;
-        align-items: center;
       }
     }
 
@@ -324,20 +314,10 @@ const {
     .cv-footer {
       display: flex;
       justify-content: flex-end;
+      gap: 1rem;
       padding-top: 1rem;
     }
 
-
-    article[class*="module-"] {
-
-    }
-
-    @media screen and (width <= 1024px) {
-
-    }
-  }
-
-  @layer components {
     .section-heading {
       font-size: 0.75rem;
       font-weight: 700;
@@ -356,29 +336,6 @@ const {
       border-block-end: 1px dotted var(--color-border-dotted);
       padding-block-end: var(--space-md);
       margin-block-end: var(--space-md);
-    }
-
-    .brand-header {
-      & .logo-svg {
-        inline-size: 100%;
-        max-inline-size: 11.5rem;
-        block-size: auto;
-        display: block;
-        margin-block-end: var(--space-xs);
-      }
-
-      & .brand-subtitle {
-        font-size: 0.72rem;
-        font-weight: 600;
-        letter-spacing: 0.05em;
-        color: var(--color-text-accent);
-        text-transform: uppercase;
-      }
-
-      & .brand-meta {
-        font-size: 0.68rem;
-        color: var(--color-text-secondary);
-      }
     }
 
     a.portfolio-card {
@@ -413,68 +370,6 @@ const {
       border-block-start: 1px dotted var(--color-border-dotted);
       padding-block-start: var(--space-sm);
       inline-size: 100%;
-    }
-
-    .email-badge {
-      display: inline-flex;
-      align-items: center;
-      gap: 0.35rem;
-      margin-block-start: var(--space-sm);
-      font-size: 0.7rem;
-    }
-  }
-
-  @layer layout {
-    .tarnica-grid {
-      position: relative;
-      z-index: 10;
-      display: grid;
-      gap: var(--space-xl);
-      padding: var(--space-xl);
-      max-inline-size: 86rem;
-
-      /* 1. Dimensión Pequeña (< 48rem / 768px) + Orientación */
-      @media only screen and (width < 48rem) and (orientation: portrait) {
-        grid-template-columns: 1fr;
-        padding: var(--space-md);
-        padding-block-end: 18rem;
-      }
-
-      @media only screen and (width < 48rem) and (orientation: landscape) {
-        grid-template-columns: repeat(2, 1fr);
-        padding: var(--space-md);
-        padding-block-end: 14rem;
-      }
-
-      /* 2. Dimensión Media (48rem a 64rem / 768px - 1024px) + Orientación */
-      @media only screen and (48rem <= width < 64rem) and (orientation: portrait) {
-        grid-template-columns: 14rem 1fr;
-        padding: var(--space-lg);
-        padding-block-end: 20rem;
-      }
-
-      @media only screen and (48rem <= width < 64rem) and (orientation: landscape) {
-        grid-template-columns: 13.5rem 14.5rem 15rem;
-        gap: var(--space-lg);
-        padding: var(--space-lg);
-        padding-block-end: 16rem;
-      }
-
-      /* 3. Dimensión Grande (>= 64rem / 1024px) + Orientación */
-      @media only screen and (width >= 64rem) and (orientation: landscape) {
-        grid-template-columns: 13.5rem 14.5rem 15.5rem;
-        gap: 2.25rem;
-        padding-block-start: 2rem;
-        padding-inline-start: 1.75rem;
-        padding-block-end: 22rem;
-      }
-
-      @media only screen and (width >= 64rem) and (orientation: portrait) {
-        grid-template-columns: repeat(3, minmax(13rem, 16rem));
-        gap: var(--space-lg);
-        padding: var(--space-xl);
-        padding-block-end: 24rem;
-      }
     }
   }
 </style>

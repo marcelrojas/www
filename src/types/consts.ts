@@ -22,9 +22,12 @@ export const SITE_KEYWORDS = [
   'Venezuela',
 ];
 export const SITE_URL = 'https://marcelrojas.net';
+export const SUBDOMAIN_CURRICULUM = 'https://curriculum.marcelrojas.net';
+export const SUBDOMAIN_SOUND = 'https://sound.marcelrojas.net';
 
 export const LOCATION = 'Anzoátegui, Venezuela';
 export const EMAIL = 'bWFyY2Vscm9qYXMya0BnbWFpbC5jb20=';
+export const EMAIL_ADDRESS = 'marcelrojas2k@gmail.com';
 export const PHONE_NUMBER = '+58 412-0107800';
 
 export const SOCIAL_TWITTER = 'https://x.com/whyismarcel';
@@ -50,10 +53,12 @@ export const SOCIAL_DISCOGS = 'https://www.discogs.com/user/whyismarcel';
 export const SOCIAL_GOODREADS = 'https://www.goodreads.com/user/show/161191105-marcel-rojas';
 export const SOCIAL_KOFI = 'https://ko-fi.com/marcelrojas';
 export const SOCIAL_CREDLY = 'https://www.credly.com/users/marcelrojas';
+export const SOCIAL_CSS_TRICKS = 'https://css-tricks.com/author/marcelrojas';
 
 export const REFERRAL_CONTRA = 'https://on.contra.com/WFCjWm';
 export const REFERRAL_WARP = 'https://app.warp.dev/referral/9NPP8M';
 export const REFERRAL_CAL = 'https://refer.cal.com/marcelrojas';
+export const BOOKING_CAL = REFERRAL_CAL;
 export const REFERRAL_TALLY = 'https://tally.cello.so/agmjIvCHioz';
 export const REFERRAL_TYPEFORM = 'https://typeform.cello.so/xpN7nEkElze';
 export const REFERRAL_RAYCAST = 'https://www.raycast.com/marcelrojas/invite';

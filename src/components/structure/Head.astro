@@ -62,7 +62,7 @@ const ogImageURL = new URL(imageSrc, siteOrigin);
   <meta name="theme-color" media="(prefers-color-scheme: dark)" content="#0e0f12" />
 
   <link rel="sitemap" href="/sitemap-index.xml" />
-  <link rel="alternate" type="application/rss+xml" title={SITE_TITLE} href={new URL('rss.xml', siteOrigin)} />
+  <link rel="alternate" type="application/rss+xml" title={SITE_TITLE} href={new URL('blog/rss.xml', siteOrigin)} />
   <link rel="search" type="application/opensearchdescription+xml" title={`Search ${SITE_TITLE}`} href="/opensearch.xml" />
   <link rel="privacy-policy" href="/privacy-policy" />
 
@@ -89,16 +89,19 @@ const ogImageURL = new URL(imageSrc, siteOrigin);
   <!-- Analytics -->
   <script type="text/partytown" async src="https://www.googletagmanager.com/gtag/js?id=G-42TF8GHE8N"></script>
   <script type="text/partytown">
-  window.dataLayer = window.dataLayer || [];
-  function gtag(){dataLayer.push(arguments);}
-  gtag('js', new Date());
-  gtag('config', 'G-42TF8GHE8N');
-
-  document.addEventListener('astro:page-load', () => {
-    gtag('config', 'G-42TF8GHE8N', {
-      page_path: window.location.pathname,
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    gtag('config', 'G-42TF8GHE8N');
+  </script>
+  <script is:inline>
+    document.addEventListener('astro:page-load', () => {
+      if (typeof window.gtag === 'function') {
+        window.gtag('config', 'G-42TF8GHE8N', {
+          page_path: window.location.pathname,
+        });
+      }
     });
-  });
   </script>
 
   <!-- Forms -->

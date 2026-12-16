@@ -57,6 +57,16 @@ export default defineConfig({
   integrations: [
     mdx(),
     sitemap({
+      filter: (page) => {
+        const { pathname } = new URL(page);
+        return (
+          !pathname.startsWith('/subdomains') &&
+          pathname !== '/404' &&
+          pathname !== '/404/' &&
+          pathname !== '/es/404' &&
+          pathname !== '/es/404/'
+        );
+      },
       i18n: {
         defaultLocale: 'en',
         locales: {

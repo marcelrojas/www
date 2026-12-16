@@ -131,6 +131,11 @@
     --space-04: 1rem;
     --space-08: 2rem;
     --space-16: 4rem;
+    --space-xs: var(--spacing-02);
+    --space-sm: var(--spacing-03);
+    --space-md: var(--spacing-05);
+    --space-lg: var(--spacing-07);
+    --space-xl: var(--spacing-09);
 
     --radius-small: 4px;
     --radius-default: 8px;
@@ -154,6 +159,7 @@
     --z-popover: 400;
     --z-tooltip: 500;
 
+    --border-width-01: 1px;
     --border-width-x1: 1px;
     --border-width-x2: 2px;
     --border-width-x4: 4px;
@@ -284,6 +290,22 @@
 
     --body-link-color: rgb(0, 102, 204);
     --link-disabled-opacity: 0.42;
+
+    /* Semantic Aliases */
+    --accent: var(--color-text-accent);
+    --accent-visited: var(--sk-color-dark-magenta);
+    --separator: var(--separator-opaque);
+    --border-color: var(--separator-opaque);
+    --color-border: var(--separator-opaque);
+    --color-label: var(--text-primary);
+    --color-label-secondary: var(--text-secondary);
+    --gray-light: var(--background-tertiary);
+    --mr-text-primary: var(--color-text-primary);
+    --mr-text-accent: var(--color-text-accent);
+    --mr-status-danger: var(--glyph-danger);
+    --mr-surface-inverse: var(--color-card-dark);
+    --mr-text-inverse: var(--color-text-inverse);
+    --mr-focus-ring: var(--focus-color);
 
     @media (prefers-reduced-transparency: no-preference) {
 

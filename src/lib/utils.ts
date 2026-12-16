@@ -1,10 +1,10 @@
 /**
  * Converts a string into a URL-friendly slug
- * @param {string} text - The text to slugify
- * @returns {string} The slugified text
  */
-export function slugify(text) {
-    return text.toString().toLowerCase()
+export function slugify(text: string): string {
+  return text
+    .toString()
+    .toLowerCase()
     .replace(/\s+/g, '-')           // Replace spaces with -
     .replace(/[^\w-]+/g, '')        // Remove all non-word chars
     .replace(/--+/g, '-')           // Replace multiple - with single -
