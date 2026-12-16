@@ -6,7 +6,6 @@ import Button from '@components/Button.astro';
 import {
   SITE_TITLE,
   EMAIL,
-  BOOKING_CAL,
   SOCIAL_LINKEDIN,
   SOCIAL_CONTRA,
   SOCIAL_CSS_TRICKS,
@@ -17,7 +16,7 @@ import {
 const {
   encEmail = EMAIL,
   screen_title = 'About',
-  description = 'Multidisciplinary Design Engineer, Full-Stack & Systems Developer, Hardware & Network Technician, Audio Producer, and Business Administrator based in Anzoátegui, Venezuela.',
+  description = 'Multidisciplinary UI/UX Designer, Full-Stack & Systems Developer, Hardware & Network Technician, Audio Producer, and Business Administrator based in Anzoátegui, Venezuela.',
 } = Astro.props;
 ---
 
@@ -62,13 +61,12 @@ const {
 
     <Anchor href="/services">Explore all my services &amp; see how I work →</Anchor>
     <Anchor href={SOCIAL_CONTRA}>Hire me on Contra</Anchor>
-    <Anchor href={BOOKING_CAL}>Schedule a call</Anchor>
 
     <div aria-label="My purpose">
       <p>
-        <span aria-hidden="true" class="sr-only">To ship apps and websites</span>
-        <span aria-hidden="true">.</span>
-        <span class="sr-only">.</span>
+        <span>To ship apps and websites</span>
+        <span>.</span>
+        <span>.</span>
       </p>
     </div>
   </section>

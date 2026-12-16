@@ -58,7 +58,6 @@ export const SOCIAL_CSS_TRICKS = 'https://css-tricks.com/author/marcelrojas';
 export const REFERRAL_CONTRA = 'https://on.contra.com/WFCjWm';
 export const REFERRAL_WARP = 'https://app.warp.dev/referral/9NPP8M';
 export const REFERRAL_CAL = 'https://refer.cal.com/marcelrojas';
-export const BOOKING_CAL = REFERRAL_CAL;
 export const REFERRAL_TALLY = 'https://tally.cello.so/agmjIvCHioz';
 export const REFERRAL_TYPEFORM = 'https://typeform.cello.so/xpN7nEkElze';
 export const REFERRAL_RAYCAST = 'https://www.raycast.com/marcelrojas/invite';
