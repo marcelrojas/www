@@ -7,13 +7,12 @@ import partytown from '@astrojs/partytown';
 // https://astro.build/config
 export default defineConfig({
   site: 'https://marcelrojas.net',
-
-  trailingSlash: 'ignore',
-
   output: 'static',
 
+  trailingSlash: 'always',
+
   build: {
-    format: 'directory'
+    format: 'directory',
   },
 
   i18n: {
@@ -21,21 +20,21 @@ export default defineConfig({
     locales: ['en', 'es'],
     routing: {
       fallbackType: 'rewrite',
-      prefixDefaultLocale: false
+      prefixDefaultLocale: false,
     },
     fallback: {
-      es: 'en'
+      es: 'en',
     },
   },
 
   security: {
-    checkOrigin: true
+    checkOrigin: true,
   },
 
   // Rendimiento: Configuración de Prefetch unificada
   prefetch: {
     defaultStrategy: 'viewport', // Carga enlaces cuando entran en pantalla
-    prefetchAll: false // Evita cargar todos los enlaces de la página de golpe
+    prefetchAll: false, // Evita cargar todos los enlaces de la página de golpe
   },
 
   // Optimizaciones de compilación (Vite)
@@ -43,15 +42,15 @@ export default defineConfig({
     build: {
       sourcemap: false, // Menor peso en build final y seguridad
       cssCodeSplit: true, // Asegura que el CSS se divida por chunks
-      cssMinify: 'lightningcss'
+      cssMinify: 'lightningcss',
     },
     css: {
-      transformer: 'lightningcss'
+      transformer: 'lightningcss',
     },
   },
 
   devToolbar: {
-    enabled: false
+    enabled: false,
   },
 
   integrations: [
@@ -71,7 +70,7 @@ export default defineConfig({
         defaultLocale: 'en',
         locales: {
           en: 'en-US',
-          es: 'es-VE'
+          es: 'es-VE',
         },
       },
     }),
