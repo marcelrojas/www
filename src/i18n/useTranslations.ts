@@ -20,9 +20,13 @@ export function useTranslatedPath(locale: string | undefined) {
   const lang: Locale = locale && locale in ui ? (locale as Locale) : defaultLang;
   return function translatePath(path: string, targetLang: Locale = lang): string {
     const cleanPath = path.startsWith('/') ? path : `/${path}`;
+    const withSlash =
+      cleanPath.endsWith('/') || cleanPath.includes('#') || cleanPath.includes('?')
+        ? cleanPath
+        : `${cleanPath}/`;
     if (!showDefaultLang && targetLang === defaultLang) {
-      return cleanPath;
+      return withSlash;
     }
-    return cleanPath === '/' ? `/${targetLang}` : `/${targetLang}${cleanPath}`;
+    return withSlash === '/' ? `/${targetLang}/` : `/${targetLang}${withSlash}`;
   };
 }

@@ -3,6 +3,8 @@ import Layout from '@layouts/Layout.astro';
 import Anchor from '@components/Anchor.astro';
 import PageHeader from '@components/PageHeader.astro';
 
+import { SUBDOMAIN_SOUND } from '@src/types/consts';
+
 const {
   title = 'Sound',
   screen_title = 'Sound',
@@ -13,6 +15,8 @@ const {
 <Layout
   title={title}
   description={description}
+  canonicalOrigin={SUBDOMAIN_SOUND}
+  hasAlternateLang={false}
 >
   <PageHeader screen_title={screen_title} />
 

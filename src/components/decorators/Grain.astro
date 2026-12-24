@@ -6,8 +6,7 @@
   @layer components {
     grain-overlay {
       position: fixed;
-      top: 0;
-      left: 0;
+      inset: 0;
       width: 100dvw;
       height: 100dvh;
       z-index: 1;
@@ -25,125 +24,143 @@
 
 <script>
   class GrainOverlay extends HTMLElement {
+    private canvas: HTMLCanvasElement | null = null;
+    private ctx: CanvasRenderingContext2D | null = null;
+    private patternCanvas: HTMLCanvasElement;
+    private patternCtx: CanvasRenderingContext2D | null;
+    private pattern: CanvasPattern | null = null;
+    private readonly patternSize = 64;
+    private readonly patternAlpha = 20;
+    private readonly fpsInterval = 1000 / 24;
+    private frameId: number | null = null;
+    private resizeRafId: number | null = null;
+    private observer: IntersectionObserver | null = null;
+    private resizeObserver: ResizeObserver | null = null;
+    private motionQuery: MediaQueryList | null = null;
+    private prefersReducedMotion = false;
+    private lastFrameTime = 0;
+    private isIntersecting = false;
+
     constructor() {
       super();
-      this.canvas = this.querySelector('canvas');
-      this.ctx = this.canvas?.getContext('2d');
-
-      this.patternSize = 64;
-      this.patternAlpha = 20;
-
       this.patternCanvas = document.createElement('canvas');
       this.patternCtx = this.patternCanvas.getContext('2d');
-      this.patternData = null;
-      this.pattern = null;
-      this.frameId = null;
-      this.observer = null;
-      this.lastFrameTime = 0;
-      this.fpsInterval = 1000 / 24; // 24 FPS is visually indistinguishable for grain animation while saving ~60-80% CPU/GPU work
-      this.isIntersecting = false;
-
-      // prevent memory-leaks
-      this.animate = this.animate.bind(this);
-      this.onResize = this.resize.bind(this);
-      this.onVisibilityChange = this.onVisibilityChange.bind(this);
     }
 
-    // connectedCallback is native on Web Components and get triggered when the Element enter DOM
+    private onVisibilityChange = () => {
+      if (document.hidden) {
+        this.stop();
+      } else if (this.isIntersecting && !this.prefersReducedMotion) {
+        this.start();
+      }
+    };
+
+    private onMotionChange = (event: MediaQueryListEvent) => {
+      this.prefersReducedMotion = event.matches;
+      if (this.prefersReducedMotion) {
+        this.stop();
+        this.drawFrame();
+      } else if (this.isIntersecting && !document.hidden) {
+        this.start();
+      }
+    };
+
     connectedCallback() {
+      this.canvas = this.querySelector('canvas');
+      this.ctx = this.canvas?.getContext('2d') ?? null;
       if (!this.canvas || !this.ctx) return;
 
-      window.addEventListener('resize', this.onResize);
+      this.motionQuery = window.matchMedia('(prefers-reduced-motion: reduce)');
+      this.prefersReducedMotion = this.motionQuery.matches;
+      this.motionQuery.addEventListener('change', this.onMotionChange);
       document.addEventListener('visibilitychange', this.onVisibilityChange);
-      this.resize();
+
       this.createPattern();
+      this.resize();
+      this.drawFrame();
+
+      this.resizeObserver = new ResizeObserver(() => {
+        if (this.resizeRafId !== null) return;
+        this.resizeRafId = window.requestAnimationFrame(() => {
+          this.resizeRafId = null;
+          this.resize();
+          if (this.prefersReducedMotion) this.drawFrame();
+        });
+      });
+      this.resizeObserver.observe(this);
 
       this.observer = new IntersectionObserver((entries) => {
-        entries.forEach((entry) => {
+        for (const entry of entries) {
           this.isIntersecting = entry.isIntersecting;
-          if (this.isIntersecting && !document.hidden) {
+          if (this.isIntersecting && !document.hidden && !this.prefersReducedMotion) {
             this.start();
           } else {
             this.stop();
           }
-        });
+        }
       });
-
       this.observer.observe(this);
     }
 
-    // disconnectedCallback, bye-bye memory leaks!
     disconnectedCallback() {
       this.stop();
-      window.removeEventListener('resize', this.onResize);
-      document.removeEventListener('visibilitychange', this.onVisibilityChange);
-      if (this.observer) this.observer.disconnect();
-    }
-
-    onVisibilityChange() {
-      if (document.hidden) {
-        this.stop();
-      } else if (this.isIntersecting) {
-        this.start();
+      if (this.resizeRafId !== null) {
+        window.cancelAnimationFrame(this.resizeRafId);
+        this.resizeRafId = null;
       }
+      document.removeEventListener('visibilitychange', this.onVisibilityChange);
+      this.motionQuery?.removeEventListener('change', this.onMotionChange);
+      this.motionQuery = null;
+      this.observer?.disconnect();
+      this.observer = null;
+      this.resizeObserver?.disconnect();
+      this.resizeObserver = null;
     }
 
-    start() {
-      if (!this.frameId && !document.hidden && this.isIntersecting) {
+    private start() {
+      if (this.frameId === null && !document.hidden && this.isIntersecting && !this.prefersReducedMotion) {
         this.lastFrameTime = performance.now() - this.fpsInterval;
         this.animate(performance.now());
       }
     }
 
-    stop() {
-      if (this.frameId) {
+    private stop() {
+      if (this.frameId !== null) {
         window.cancelAnimationFrame(this.frameId);
         this.frameId = null;
       }
     }
 
-    resize() {
-      if (!this.canvas) return;
-      this.canvas.width = this.clientWidth * window.devicePixelRatio;
-      this.canvas.height = this.clientHeight * window.devicePixelRatio;
-      if (this.patternCanvas && this.ctx) {
-        this.pattern = this.ctx.createPattern(this.patternCanvas, 'repeat');
-      }
-    }
-
-    createPattern() {
-      if (!this.patternCtx || !this.ctx) return;
-      this.patternCanvas.width = this.patternSize;
-      this.patternCanvas.height = this.patternSize;
-      this.patternData = this.patternCtx.createImageData(this.patternSize, this.patternSize);
-
-      const data = this.patternData.data;
-
-      // Uint8ClampedArray prevent Endianness
-      for (let i = 0; i < data.length; i += 4) {
-        const value = Math.random() * 255;
-        data[i]     = value; // Red
-        data[i + 1] = value; // Green
-        data[i + 2] = value; // Blue
-        data[i + 3] = this.patternAlpha; // Alpha
-      }
-
-      this.patternCtx.putImageData(this.patternData, 0, 0);
-      // Cache CanvasPattern object to eliminate allocations on every frame
+    private resize() {
+      if (!this.canvas || !this.ctx) return;
+      // Cap DPR at 1.5 to avoid excessive GPU/memory buffers for monochrome noise on high-DPI displays.
+      const dpr = Math.min(window.devicePixelRatio || 1, 1.5);
+      this.canvas.width = Math.max(1, Math.round(this.clientWidth * dpr));
+      this.canvas.height = Math.max(1, Math.round(this.clientHeight * dpr));
       this.pattern = this.ctx.createPattern(this.patternCanvas, 'repeat');
     }
 
-    animate(now) {
-      this.frameId = window.requestAnimationFrame(this.animate);
+    private createPattern() {
+      if (!this.patternCtx || !this.ctx) return;
+      this.patternCanvas.width = this.patternSize;
+      this.patternCanvas.height = this.patternSize;
+      const patternData = this.patternCtx.createImageData(this.patternSize, this.patternSize);
+      const data = patternData.data;
 
-      // Throttle grain rendering to ~24 FPS to avoid wasteful 60Hz/120Hz continuous redraws
-      const elapsed = now - this.lastFrameTime;
-      if (elapsed < this.fpsInterval) return;
+      for (let i = 0; i < data.length; i += 4) {
+        const value = Math.random() * 255;
+        data[i] = value;
+        data[i + 1] = value;
+        data[i + 2] = value;
+        data[i + 3] = this.patternAlpha;
+      }
 
-      this.lastFrameTime = now - (elapsed % this.fpsInterval);
+      this.patternCtx.putImageData(patternData, 0, 0);
+      this.pattern = this.ctx.createPattern(this.patternCanvas, 'repeat');
+    }
 
-      if (!this.ctx || !this.pattern) return;
-
+    private drawFrame() {
+      if (!this.ctx || !this.canvas || !this.pattern) return;
       this.ctx.clearRect(0, 0, this.canvas.width, this.canvas.height);
 
       const x = Math.random() * this.patternSize;
@@ -151,12 +168,20 @@
 
       this.ctx.save();
       this.ctx.translate(x, y);
-
       this.ctx.fillStyle = this.pattern;
       this.ctx.fillRect(-x, -y, this.canvas.width + x, this.canvas.height + y);
-
       this.ctx.restore();
     }
+
+    private animate = (now: number) => {
+      this.frameId = window.requestAnimationFrame(this.animate);
+
+      const elapsed = now - this.lastFrameTime;
+      if (elapsed < this.fpsInterval) return;
+
+      this.lastFrameTime = now - (elapsed % this.fpsInterval);
+      this.drawFrame();
+    };
   }
 
   if (!customElements.get('grain-overlay')) {

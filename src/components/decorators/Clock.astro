@@ -11,7 +11,7 @@ const {
 ---
 
 <flip-clock data-timezone={timeZone} data-locale={locale}>
-  <time id="clock" aria-live="polite" aria-atomic="true"></time>
+  <time id="clock"></time>
 </flip-clock>
 
 <style is:global>
@@ -43,11 +43,12 @@ const {
     }
 
     .clock-char.is-flipping {
-      animation:
-        clock-flip 760ms cubic-bezier(0.22, 1, 0.36, 1),
-        clock-flip-opacity 280ms ease-out;
-      will-change: transform;
-      transform-origin: 50% 55%;
+      @media (prefers-reduced-motion: no-preference) {
+        animation:
+          clock-flip 760ms cubic-bezier(0.22, 1, 0.36, 1),
+          clock-flip-opacity 280ms ease-out;
+        transform-origin: 50% 55%;
+      }
     }
 
     @keyframes clock-flip {
@@ -61,12 +62,6 @@ const {
       from { opacity: 0.75; }
       to { opacity: 1; }
     }
-
-    @media (prefers-reduced-motion: reduce) {
-      .clock-char.is-flipping {
-        animation: none;
-      }
-    }
   }
 </style>
 
@@ -75,7 +70,12 @@ const {
     private timeElement: HTMLTimeElement | null = null;
     private intervalId: ReturnType<typeof setInterval> | null = null;
     private observer: IntersectionObserver | null = null;
-    private previousTimeStr: string = "";
+    private motionQuery: MediaQueryList | null = null;
+    private prefersReducedMotion = false;
+    private previousTimeStr = '';
+    private onMotionChange = (event: MediaQueryListEvent) => {
+      this.prefersReducedMotion = event.matches;
+    };
 
     connectedCallback() {
       this.timeElement = this.querySelector('time');
@@ -83,40 +83,44 @@ const {
 
       const timeZone = this.dataset.timezone ?? 'America/Caracas';
       const locale = this.dataset.locale ?? 'en-US';
-      const prefersReducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
-      const options: Intl.DateTimeFormatOptions = {
+      this.motionQuery = window.matchMedia('(prefers-reduced-motion: reduce)');
+      this.prefersReducedMotion = this.motionQuery.matches;
+      this.motionQuery.addEventListener('change', this.onMotionChange);
+
+      const formatter = new Intl.DateTimeFormat(locale, {
         weekday: 'short',
         month: 'short',
         day: 'numeric',
         hour: '2-digit',
         minute: '2-digit',
         second: '2-digit',
-        hour12: true,
         timeZone,
         timeZoneName: 'short',
         hourCycle: 'h12',
-      };
+      });
 
       const updateTime = () => {
-        const currentTimeStr = new Date().toLocaleTimeString(locale, options);
+        if (!this.timeElement) return;
+        const now = new Date();
+        const currentTimeStr = formatter.format(now);
         if (currentTimeStr === this.previousTimeStr) return;
 
-        let htmlContent = "";
-
+        const fragment = document.createDocumentFragment();
         for (let i = 0; i < currentTimeStr.length; i++) {
           const char = currentTimeStr[i];
           const oldChar = this.previousTimeStr[i];
-          
-          if (char !== oldChar && !prefersReducedMotion) {
-            htmlContent += `<span class="clock-char is-flipping">${char}</span>`;
-          } else {
-            htmlContent += `<span class="clock-char">${char}</span>`;
-          }
+          const span = document.createElement('span');
+          span.className =
+            char !== oldChar && !this.prefersReducedMotion
+              ? 'clock-char is-flipping'
+              : 'clock-char';
+          span.textContent = char;
+          fragment.appendChild(span);
         }
 
-        this.timeElement!.innerHTML = htmlContent;
-        this.timeElement!.dateTime = new Date().toISOString();
+        this.timeElement.replaceChildren(fragment);
+        this.timeElement.dateTime = now.toISOString();
         this.previousTimeStr = currentTimeStr;
       };
 
@@ -137,6 +141,8 @@ const {
 
     disconnectedCallback() {
       this.clearTimer();
+      this.motionQuery?.removeEventListener('change', this.onMotionChange);
+      this.motionQuery = null;
       if (this.observer) {
         this.observer.disconnect();
         this.observer = null;

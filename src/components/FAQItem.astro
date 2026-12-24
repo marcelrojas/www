@@ -2,14 +2,15 @@
 interface Props {
   question: string;
   answer: string;
+  name?: string;
 }
 
-const { question, answer } = Astro.props;
+const { question, answer, name = 'faq' } = Astro.props;
 ---
 
-<details class="faq-item" data-reveal>
+<details class="faq-item" name={name} data-reveal>
   <summary class="question">
-    <svg width="16" height="16" viewBox="0 0 16 16" role="img">
+    <svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true" focusable="false">
       <path d="M0.643555 7.66309C0.643555 7.39355 0.740234 7.16211 0.933594 6.96875C1.12695 6.76953 1.3584 6.66992 1.62793 6.66992H7.01562V1.29102C7.01562 1.02148 7.1123 0.790039 7.30566 0.59668C7.49902 0.40332 7.73047 0.306641 8 0.306641C8.27539 0.306641 8.50977 0.40332 8.70312 0.59668C8.89648 0.790039 8.99316 1.02148 8.99316 1.29102V6.66992H14.3721C14.6416 6.66992 14.873 6.76953 15.0664 6.96875C15.2598 7.16211 15.3564 7.39355 15.3564 7.66309C15.3564 7.93848 15.2598 8.17285 15.0664 8.36621C14.873 8.55371 14.6416 8.64746 14.3721 8.64746H8.99316V14.0439C8.99316 14.3076 8.89648 14.5361 8.70312 14.7295C8.50977 14.9229 8.27539 15.0195 8 15.0195C7.73047 15.0195 7.49902 14.9229 7.30566 14.7295C7.1123 14.5361 7.01562 14.3076 7.01562 14.0439V8.64746H1.62793C1.3584 8.64746 1.12695 8.55371 0.933594 8.36621C0.740234 8.17285 0.643555 7.93848 0.643555 7.66309Z" fill="currentColor"></path>
     </svg>
     <span class="text-base">{question}</span>
@@ -20,62 +21,91 @@ const { question, answer } = Astro.props;
 </details>
 
 <style is:global>
-  details.faq-item {
-    padding-bottom: var(--spacing-04);
-    border-bottom: 1px solid oklch(0.17 0 0 / 0.1);
+  @layer components {
+    details.faq-item {
+      padding-bottom: var(--spacing-04);
+      border-bottom: 1px solid var(--separator-opaque);
 
-    &[open] > summary.question > svg {
-      opacity: 0.4;
-      transform: rotate(45deg);
-    }
-
-    & > summary.question {
-      padding: var(--spacing-03);
-      gap: var(--spacing-03);
-      display: flex;
-      flex-direction: row;
-      justify-content: flex-start;
-      flex-wrap: nowrap;
-      align-items: center;
-      font-family: var(--font-family-sans);
-      font-weight: var(--font-weight-medium);
-      font-size: var(--font-size-16);
-      color: oklch(16.77% 0.00267 248.154 / 0.8);
-      cursor: pointer;
-      transition: 200ms ease-out;
-
-      &::-webkit-details-marker {
-        display: none;
+      &::details-content {
+        interpolate-size: allow-keywords;
+        overflow: clip;
+        contain: layout;
       }
 
-      &:hover {
-        color: oklch(52.617% 0.26402 263.603);
+      &:not([open])::details-content {
+        block-size: 0;
       }
 
-      & > svg {
-        flex-shrink: 0;
-        transform: rotate(0deg);
-        transition: transform 200ms ease-out;
+      @media (prefers-reduced-motion: no-preference) {
+        &::details-content {
+          transition: block-size, content-visibility, display;
+          transition-duration: 0.25s;
+          transition-timing-function: ease-in-out;
+          transition-behavior: allow-discrete;
+        }
       }
-    }
 
-    & > div.answer {
-      display: flex;
-      flex-direction: column;
-      gap: 0.875rem;
-      padding: 0.875rem 0.5rem 0.5rem;
-      font-family: var(--font-family-sans);
-      font-weight: var(--font-weight-medium);
-      font-size: var(--font-size-16);
-      color: oklch(16.77% 0.00267 248.154 / 0.6);
-      letter-spacing: -0.32px;
-      line-height: 130%;
-      
-      & > p {
-        font-family: inherit;
-        font-weight: inherit;
-        font-size: inherit;
-        line-height: inherit;
+      &[open] > summary.question > svg {
+        opacity: 0.6;
+        transform: rotate(45deg);
+      }
+
+      & > summary.question {
+        list-style: none;
+        padding: var(--spacing-03);
+        gap: var(--spacing-03);
+        display: flex;
+        flex-direction: row;
+        justify-content: flex-start;
+        flex-wrap: nowrap;
+        align-items: center;
+        font-family: var(--font-family-sans);
+        font-weight: var(--font-weight-medium);
+        font-size: var(--font-size-16);
+        color: var(--text-primary);
+        cursor: pointer;
+
+        &::-webkit-details-marker {
+          display: none;
+        }
+
+        &:hover {
+          color: var(--color-text-accent);
+        }
+
+        &:focus-visible {
+          outline: 2px solid var(--color-text-accent);
+          outline-offset: 2px;
+        }
+
+        & > svg {
+          flex-shrink: 0;
+          transform: rotate(0deg);
+
+          @media (prefers-reduced-motion: no-preference) {
+            transition: transform 200ms ease-out;
+          }
+        }
+      }
+
+      & > div.answer {
+        display: flex;
+        flex-direction: column;
+        gap: 0.875rem;
+        padding: 0.875rem 0.5rem 0.5rem;
+        font-family: var(--font-family-sans);
+        font-weight: var(--font-weight-regular);
+        font-size: var(--font-size-16);
+        color: var(--text-secondary);
+        letter-spacing: -0.02em;
+        line-height: 1.45;
+
+        & > p {
+          font-family: inherit;
+          font-weight: inherit;
+          font-size: inherit;
+          line-height: inherit;
+        }
       }
     }
   }

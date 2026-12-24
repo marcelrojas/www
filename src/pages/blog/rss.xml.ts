@@ -9,7 +9,7 @@ export async function GET(context: APIContext) {
     title: "Marcel Rojas's blog",
     description: 'Thoughts on code, design, and passion for everything. Latest posts and updates',
     site: context.site ?? SITE_URL,
-    trailingSlash: false,
+    trailingSlash: true,
     items: posts.map((post) => ({
       title: post.data.title,
       description: post.data.description,

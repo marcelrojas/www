@@ -11,22 +11,41 @@
   :root {
     color-scheme: light dark;
 
-    /* Surface Colors */
-    --color-bg-primary: oklab(0.965 -0.002 0.004);
-    --color-bg-grain: oklab(0.880 0.000 0.000);
-    --color-card-frame: oklab(0.995 0.000 0.000);
+    /* Surface Colors (light/dark primitives) */
+    --color-bg-highlight-light: oklab(0.990 0.000 0.000);
+    --color-bg-highlight-dark: oklab(0.180 -0.005 -0.014);
+    --color-bg-primary-light: oklab(0.965 -0.002 0.004);
+    --color-bg-primary-dark: oklab(0.145 -0.005 -0.015);
+    --color-bg-grain-light: oklab(0.880 0.000 0.000);
+    --color-bg-grain-dark: oklab(0.115 -0.004 -0.012);
+    --color-card-frame-light: oklab(0.995 0.000 0.000);
+    --color-card-frame-dark: oklab(0.195 -0.005 -0.014);
     --color-card-dark: oklab(0.145 -0.005 -0.015);
 
-    /* Text Colors */
-    --color-text-primary: oklab(0.180 0.000 0.000);
-    --color-text-secondary: oklab(0.450 -0.005 -0.010);
-    --color-text-muted: oklab(0.620 -0.004 -0.008);
-    --color-text-accent: oklab(0.620 -0.065 -0.115);
+    --color-bg-highlight: light-dark(var(--color-bg-highlight-light), var(--color-bg-highlight-dark));
+    --color-bg-primary: light-dark(var(--color-bg-primary-light), var(--color-bg-primary-dark));
+    --color-bg-grain: light-dark(var(--color-bg-grain-light), var(--color-bg-grain-dark));
+    --color-card-frame: light-dark(var(--color-card-frame-light), var(--color-card-frame-dark));
+
+    /* Text Colors (WCAG >= 4.5:1 on both light and dark surfaces) */
+    --color-text-primary-light: oklab(0.180 0.000 0.000);
+    --color-text-primary-dark: oklab(0.960 0.000 0.000);
+    --color-text-secondary-light: oklab(0.420 -0.005 -0.010);
+    --color-text-secondary-dark: oklab(0.800 -0.004 -0.008);
+    --color-text-muted-light: oklab(0.460 -0.004 -0.008);
+    --color-text-muted-dark: oklab(0.740 -0.004 -0.008);
+    --color-text-accent-light: oklab(0.440 -0.060 -0.145);
+    --color-text-accent-dark: oklab(0.740 -0.055 -0.130);
+
+    --color-text-primary: light-dark(var(--color-text-primary-light), var(--color-text-primary-dark));
+    --color-text-secondary: light-dark(var(--color-text-secondary-light), var(--color-text-secondary-dark));
+    --color-text-muted: light-dark(var(--color-text-muted-light), var(--color-text-muted-dark));
+    --color-text-accent: light-dark(var(--color-text-accent-light), var(--color-text-accent-dark));
     --color-text-inverse: oklab(0.985 0.000 0.000);
 
     /* Borders & Accents */
-    --color-border-dotted: oklab(0.780 -0.005 -0.010);
-    --color-border-card: oklab(0.860 -0.003 -0.005);
+    --color-border-dotted: light-dark(oklab(0.680 -0.005 -0.010), oklab(0.360 -0.005 -0.010));
+    --color-border-card: light-dark(oklab(0.800 -0.003 -0.005), oklab(0.320 -0.004 -0.008));
     
     --sk-color-white: oklch(98% 0.003 90);
     --sk-color-black: oklch(9% 0.006 250);
@@ -42,7 +61,7 @@
     --sk-color-rule: #B1B1B1;
     
     --sk-color-red-violet: oklch(0.55335 0.2217 349.67);
-    --sk-color-yellow-digital: oklch(86.055 0.17305 91.942);
+    --sk-color-yellow-digital: oklch(86.055% 0.17305 91.942);
     --sk-color-powder-blue: oklch(0.90293 0.06231 187.421);
     --sk-color-bubblegum-pink: oklch(0.7 0.19 350);
     --sk-color-soft-orange: oklch(0.75 0.15 55);
@@ -58,10 +77,9 @@
     --sk-color-red-valve: hsl(2, 92%, 62%);
 
     /* Typography & Spacing */
-    --font-family-fallback: -apple-system, system, system-ui, BlinkMacSystemFont, sans-serif, arial;
+    --font-family-fallback: -apple-system, system-ui, BlinkMacSystemFont, sans-serif, arial;
     --font-family-sans: 'InterVariable', 'Inter', ui-sans-serif, system-ui, sans-serif, "Apple Color Emoji", "Segoe UI Emoji", "Segoe UI Symbol", "Noto Color Emoji";
-    --font-family-display: 'InterDisplay';
-    --font-family-serif: 'TrajanPro', ui-serif, Georgia, Cambria, "Times New Roman", Times, serif;
+    --font-family-serif: ui-serif, Georgia, Cambria, "Times New Roman", Times, serif;
     --font-family-mono: 'GeistMono', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace;
     --font-style-roman: normal;
     --font-style-italic: italic;
@@ -164,13 +182,13 @@
     --border-width-x2: 2px;
     --border-width-x4: 4px;
 
-    --aspect-anamophic: 2.39 / 1;
+    --aspect-anamorphic: 2.39 / 1;
     --aspect-univisium: 2 / 1;
     --aspect-widescreen: 16 / 9;
     --aspect-landscape: 3 / 2;
     --aspect-portrait: 2 / 3;
     --aspect-square: 1;
-    --aspect-: 3 / 4;
+    --aspect-photo: 3 / 4;
 
     --breakpoint-sm: 320px;
     --breakpoint-md: 672px;
@@ -181,12 +199,12 @@
     --focus-regular: blur(24px);
     --focus-prominent: blur(40px);
 
-    --opacity-regular: 10px;
-    --opacity-clear: 0px;
+    --opacity-regular: 1;
+    --opacity-clear: 0;
 
-    --saturation-min: saturation(0);
-    --saturation-med: saturation(1);
-    --saturation-max: saturation(1.12);
+    --saturation-min: saturate(0);
+    --saturation-med: saturate(1);
+    --saturation-max: saturate(1.12);
 
     --brightness-min: brightness(0);
     --brightness-med: brightness(.7);
@@ -293,12 +311,26 @@
 
     /* Semantic Aliases */
     --accent: var(--color-text-accent);
-    --accent-visited: var(--sk-color-dark-magenta);
+    --accent-visited: light-dark(var(--sk-color-dark-magenta), oklch(78% 0.16 330));
     --separator: var(--separator-opaque);
     --border-color: var(--separator-opaque);
     --color-border: var(--separator-opaque);
+    --color-border-default: var(--separator-opaque);
+    --fill-border: var(--separator-opaque);
     --color-label: var(--text-primary);
     --color-label-secondary: var(--text-secondary);
+    --label-primary: var(--text-primary);
+    --label-secondary: var(--text-secondary);
+    --color-grey1: var(--text-secondary);
+    --color-yellow-digital: var(--sk-color-yellow-digital);
+    --color-orange: var(--sk-color-soft-orange);
+    --color-warning: light-dark(oklch(48% 0.16 65), oklch(80% 0.14 75));
+    --color-focus: var(--focus-color);
+    --color-canvas: var(--background-primary);
+    --color-surface: var(--text-primary);
+    --color-fill-gray-100: var(--background-tertiary);
+    --sk-highlight: light-dark(var(--sk-color-yellow-digital), var(--sk-color-magenta));
+    --sk-highlight-text: light-dark(var(--sk-color-black), var(--sk-color-white));
     --gray-light: var(--background-tertiary);
     --mr-text-primary: var(--color-text-primary);
     --mr-text-accent: var(--color-text-accent);
@@ -306,10 +338,6 @@
     --mr-surface-inverse: var(--color-card-dark);
     --mr-text-inverse: var(--color-text-inverse);
     --mr-focus-ring: var(--focus-color);
-
-    @media (prefers-reduced-transparency: no-preference) {
-
-    }
 
     @media (prefers-reduced-transparency: reduce) {
       --separator-translucent: var(--separator-opaque);

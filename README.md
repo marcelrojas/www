@@ -1,97 +1,57 @@
-```sh
-github@marcelrojas:~$prophetch
-                  |   github@marcelrojas
-        .         |   ------------------
-      _/ \_       |   
-     (  @  )      |   
-      \___/       |   
-       | |        |   
-      /___\       |   
-                  |   
-                  |   # Reach me out using...
-                  |   ❯ mail -s "Hello from..." contact@marcelrojas.net
-                  |   ❯ xdg-open "https://marcelrojas.net"
-```
-
 # marcelrojas.net
 
-See the [colophon](https://marcelrojas.net/colophon) for details on its design and build.
+Personal website, portfolio, and blog of Marcel Rojas — built with **Astro 7**, **Lightning CSS**, **Partytown**, and **Cloudflare Workers Static Assets**.
 
-- [Alt](https://www.marcelrojas.net)
-- [Production](https://www.marcelrojas.workers.dev)
-- [preview](https://*-www.marcelrojas.workers.dev)
+- Production: https://marcelrojas.net
+- Curriculum: https://curriculum.marcelrojas.net
+- Sound: https://sound.marcelrojas.net
+- Colophon: https://marcelrojas.net/colophon/
 
 ## Project Structure
 
 ```text
 marcelrojas/www
-├── .github/                  # GitHub configuration (FUNDING)
-├── public/                   # Static assets (Served directly from the `/` root)
-│   ├── fonts/                # Local fonts (GeistMono, Inter, TrajanPro)
-│   ├── media/                # Images and videos (Style guides, webp, avif)
-│   ├── .assetsignore         # Asset exclusion rules
-│   ├── _headers              # Security & caching headers for Cloudflare Pages
-│   ├── favicon.svg           # PWA icons and Favicons
-│   ├── manifest.webmanifest  # PWA manifest
-│   ├── opensearch.xml        # Browser search configuration
-│   ├── robots.txt            # SEO indexing rules
-│   ├── script.js             # Native global scripts
-│   └── sw.js                 # Service Worker (Caching & PWA)
-├── src/                      # Astro application source code
-│   ├── assets/               # Vite-processed assets (Optimized images, SVG icons)
-│   ├── components/           # UI Components (Astro & Svelte)
-│   │   ├── decorators/       # Purely visual components (Grain, Halftone, Clock)
-│   │   └── structure/        # Structural components (Header, Footer, Head, NavBar, SkipLinks)
-│   ├── content/              # Content collections (Markdown / MDX)
-│   │   ├── en/               # English content
-│   │   └── es/               # Spanish content
-│   │   ├── showcase/         # Portfolio and work entries
-│   │   └── weblog/           # Blog articles
-│   ├── data/                 # Pure JSON for static data
-│   ├── layouts/              # Master page templates (Main Layout, BlogPost, Error)
-│   ├── lib/                  # Isolated JS/TS utilities and functions
-│   ├── pages/                # File-based routing (Static pages, RSS, 404)
-│   │   ├── index.astro                  <- marcelrojas.net and www.marcelrojas.net (About)
-│   │   ├── subdomains/       # 
-│   │   │   ├── links/
-│   │   │   │   ├── index.astro          <- links.marcelrojas.net/
-│   │   │   │   └── [slug].astro         <- links.marcelrojas.net/:slug
-│   │   │   └── sound/
-│   │   │       ├── index.astro          <- sound.marcelrojas.net/
-│   │   │       └── [slug].astro         <- sound.marcelrojas.net/:slug
-|   |   └── 404.astro
-│   ├── scripts/              # Client-side logic (JSON-LD, Standby, etc.)
-│   ├── styles/               # CSS Design System
-│   │   ├── global.css        # Resets and global utilities
-│   │   └── variables.css     # Atomic design tokens (Design System)
-│   └── types/                # TypeScript definitions and global interfaces
-├── astro.config.mjs          # Main Astro framework configuration
-├── package.json              # Project dependencies and npm/pnpm scripts
-├── pnpm-lock.yaml            # Package version lockfile
-├── pnpm-workspace.yaml       # 
-├── README.md                 # /// You are here
-├── tsconfig.json             # Strict TypeScript configuration
-└── wrangler.jsonc            # Deployment configuration for Cloudflare Workers/Assets
+├── .github/workflows/ci.yml  # Bun CI (check + build)
+├── public/                   # Static files served from `/`
+│   ├── fonts/                # Self-hosted InterVariable & GeistMono woff2
+│   ├── _headers              # Security, isolation, CSP-RO & cache headers
+│   ├── apple-touch-icon.*    # PNG (180x180) & SVG touch icons
+│   ├── favicon.svg           # Dark-mode-aware SVG favicon
+│   ├── icon-*.png            # PWA & maskable icons
+│   ├── manifest.webmanifest  # Web app manifest
+│   ├── opensearch.xml        # OpenSearch descriptor
+│   ├── robots.txt            # Crawler rules
+│   └── sw.js                 # Service worker (shell + runtime + offline fallback)
+├── src/
+│   ├── assets/               # Optimized images, icons, captions & media
+│   ├── components/           # UI components & decorators (Grain, GrainSvg, Clock)
+│   ├── content/              # Content collections (blog, portfolio)
+│   ├── data/                 # Static JSON data (featured.json)
+│   ├── i18n/                 # Existing translation strings & helpers
+│   ├── layouts/              # Layout, BlogPost, ShowcasePost, ErrorPage
+│   ├── lib/                  # encEmail, jsonLD, utils, i18n dictionary (migration target)
+│   ├── pages/                # File-based routes, [...locale]/ migration routes, subdomains/, offline
+│   ├── styles/               # variables.css (design tokens) & global.css
+│   └── types/                # Site constants & shared types
+├── AGENTS.md                 # Browser support policy & agent guidelines
+├── astro.config.mjs          # Astro config (static, trailingSlash: 'always', lightningcss)
+├── worker.js                 # Cloudflare Worker (apex redirects & subdomain routing)
+└── wrangler.jsonc            # Cloudflare Workers Static Assets config
 ```
 
 ## Commands
 
-All commands are run from the root of the project, from a terminal:
+| Command | Action |
+| :--- | :--- |
+| `bun install` | Install dependencies |
+| `bun run dev` | Start local dev server at `localhost:4321` |
+| `bun run check` | Run `astro sync && astro check && tsc --noEmit` |
+| `bun run build` | Build production static site to `./dist/` |
+| `bun run preview` | Preview `./dist/` locally |
+| `bun run deploy` | Deploy to Cloudflare Workers via Wrangler |
 
-```text
-| Command                        | Action                                           |
-| :----------------------------- | :----------------------------------------------- |
-| `npm install`                  | Installs dependencies                            |
-| `npm run dev`                  | Starts local dev server at `localhost:4321`      |
-| `npm run build`                | Build your production site to `./dist/`          |
-| `npm run preview`              | Preview your build locally, before deploying     |
-| `npm run astro ...`            | Run CLI commands like `astro add`, `astro check` |
-| `npm run astro -- --help`      | Get help using the Astro CLI                     |
-| `pnpm run build`               | Build command                                    |
-| `npx wrangler deploy`          | Deploy command                                   |
-| `npx wrangler versions upload` | Version command                                  |
-```
+## Browser Support & Notes
 
-## Credit
+See [AGENTS.md](./AGENTS.md) for the browser support policy (Baseline Newly Available, progressive enhancement only, zero external polyfills).
 
-From me, [Marcel Rojas](https://github.com/marcelrojas).
+To manually compare the active `<canvas>` grain overlay against the zero-JS SVG/CSS alternative, temporarily swap `<Grain />` for `<GrainSvg />` in `src/layouts/Layout.astro`.

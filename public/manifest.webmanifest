@@ -5,8 +5,8 @@
   "description": "Portfolio and personal website of Marcel Rojas, multidisciplinary design engineer, full-stack & systems developer, and administrator.",
   "id": "/?source=pwa",
   "start_url": "/",
-  "background_color": "#000000",
-  "theme_color": "#000000",
+  "background_color": "#f6f6f5",
+  "theme_color": "#0e0f12",
   "display": "standalone",
   "display_override": ["standalone", "minimal-ui", "browser"],
   "orientation": "any",
@@ -19,27 +19,39 @@
       "purpose": "any"
     },
     {
-      "src": "/apple-touch-icon.svg",
-      "type": "image/svg+xml",
-      "sizes": "any",
+      "src": "/icon-192.png",
+      "type": "image/png",
+      "sizes": "192x192",
       "purpose": "any"
+    },
+    {
+      "src": "/icon-512.png",
+      "type": "image/png",
+      "sizes": "512x512",
+      "purpose": "any"
+    },
+    {
+      "src": "/icon-maskable-512.png",
+      "type": "image/png",
+      "sizes": "512x512",
+      "purpose": "maskable"
     }
   ],
   "shortcuts": [
     {
       "name": "Services",
       "short_name": "Services",
-      "url": "/services"
+      "url": "/services/"
     },
     {
       "name": "Portfolio",
       "short_name": "Portfolio",
-      "url": "/portfolio"
+      "url": "/portfolio/"
     },
     {
       "name": "Resources",
       "short_name": "Resources",
-      "url": "/resources"
+      "url": "/resources/"
     }
   ]
 }

@@ -22,19 +22,27 @@ const {
 >
   <PageHeader screen_title={screen_title} />
 
-  <section id="gallery" role="feed" aria-busy="false">
-    <h2>Project gallery</h2>
+  <section id="gallery" aria-labelledby="gallery-heading">
+    <h2 id="gallery-heading">Project gallery</h2>
 
     <div class="content stage">
       {
-        posts.map(post => (
+        posts.map((post, index) => (
           <article class="item">
-            <figure class="media album-art" aria-hidden="true">
+            <figure class="media album-art">
               {post.data.heroImage && (
-                <Image width={720} height={360} src={post.data.heroImage} loading="eager" decoding="async" fetchpriority="auto" alt={post.data.description} />
+                <Image
+                  width={720}
+                  height={360}
+                  src={post.data.heroImage}
+                  loading={index === 0 ? 'eager' : 'lazy'}
+                  decoding="async"
+                  fetchpriority={index === 0 ? 'high' : 'low'}
+                  alt={post.data.title}
+                />
               )}
             </figure>
-            <a class="overlay" href={`/portfolio/${post.id}`}>
+            <a class="overlay" href={`/portfolio/${post.id}/`}>
               <span class="headline">{post.data.title}</span>
               <FormattedDate date={post.data.pubDate} />
               <span class="cta">Open</span>
@@ -49,42 +57,40 @@ const {
 <style>
   section#gallery {
     position: relative;
-    padding-inline: var(--spacing-11);
-    background-color: oklch(67.074% 0.19862 337.481);
+    padding-inline: clamp(1rem, 4vw, var(--spacing-11));
     background-color: oklch(30.604% 0.11201 257.745);
+    color: var(--color-text-inverse);
 
     & > h2 {
       margin-bottom: var(--spacing-05);
       text-align: center;
+      color: inherit;
     }
 
     & > div.content.stage {
       display: flex;
       flex-direction: row;
+      gap: var(--spacing-05);
       max-width: 980px;
       width: 100%;
       height: 30dvh;
+      min-height: 14rem;
       padding-inline-start: calc(var(--r-sk-sail) + 22px);
       padding-inline-end: calc(var(--r-sk-sair) + 22px);
-      margin-left: auto;
-      margin-right: auto;
+      margin-inline: auto;
       perspective: 1200px;
       overflow: scroll hidden;
       scroll-snap-type: x proximity;
-
-      & ::-webkit-scrollbar {
-        display: none;
-      }
+      scrollbar-width: none;
 
       & > article.item {
         display: flex;
+        flex: 0 0 min(80%, 34rem);
         position: relative;
-        width: 100%;
         height: 100%;
         aspect-ratio: var(--aspect-ratio);
         overflow: hidden;
         background-color: var(--background-primary);
-        will-change: opacity, transform;
         user-select: none;
         scroll-snap-align: center;
 
@@ -107,29 +113,37 @@ const {
             width: 100%;
             height: 100%;
             object-fit: cover;
-            object-position: center
+            object-position: center;
           }
         }
 
         & > a.overlay {
           position: absolute;
-          left: var(--spacing-03);
-          right: var(--spacing-03);
+          inset-inline: var(--spacing-03);
           bottom: var(--spacing-03);
           z-index: 1;
           padding: var(--spacing-04);
           display: flex;
           flex-direction: column;
+          color: var(--color-text-inverse);
+          background: oklab(0.1 0 0 / 0.65);
 
           & > span.headline {
             font-size: var(--font-size-20);
             font-weight: var(--font-weight-bold);
-            line-height: 120%;
+            line-height: 1.2;
+            overflow: hidden;
             text-overflow: ellipsis;
             white-space: nowrap;
           }
         }
       }
+    }
+  }
+
+  @supports not (scrollbar-width: none) {
+    section#gallery > div.content.stage::-webkit-scrollbar {
+      display: none;
     }
   }
 </style>

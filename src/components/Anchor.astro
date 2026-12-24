@@ -18,6 +18,8 @@ export interface Props extends HTMLAttributes<'a'> {
   isActive?: boolean;
   /** Highlights parent nav item when visiting nested sub-routes (e.g. `/weblog/post`). */
   matchSubpaths?: boolean;
+  /** Marks the link as disabled visually and programmatically. */
+  disabled?: boolean;
   /** Overrides Astro prefetch strategy (`false` disables prefetching). */
   prefetch?: boolean | 'hover' | 'tap' | 'viewport' | 'load';
 }
@@ -27,6 +29,7 @@ const {
   target,
   rel,
   'aria-current': ariaCurrentProp,
+  'aria-disabled': ariaDisabledProp,
   class: className,
   variant = 'default',
   action = 'default',
@@ -35,6 +38,7 @@ const {
   label,
   isActive: forceActive,
   matchSubpaths = false,
+  disabled = false,
   prefetch,
   ...props
 } = Astro.props;
@@ -77,19 +81,22 @@ const computedAriaCurrent =
   ariaCurrentProp ?? (isCurrentPage ? 'page' : undefined);
 
 const computedPrefetch = (() => {
-  if (prefetch === false || isExternal || isHash || isSpecialProtocol || !rawHref) {
+  if (disabled || prefetch === false || isExternal || isHash || isSpecialProtocol || !rawHref) {
     return undefined;
   }
   if (typeof prefetch === 'string') return prefetch;
-  return 'viewport';
+  return 'hover';
 })();
+
+const computedAriaDisabled = ariaDisabledProp ?? (disabled ? 'true' : undefined);
 ---
 
 <a
-  href={rawHref || undefined}
+  href={disabled ? undefined : rawHref || undefined}
   target={computedTarget}
   rel={computedRel}
   aria-current={computedAriaCurrent}
+  aria-disabled={computedAriaDisabled}
   data-astro-prefetch={computedPrefetch}
   class:list={[
     'anchor',
@@ -102,21 +109,21 @@ const computedPrefetch = (() => {
     className,
   ]}
   {...props}
-><slot /></a>
+><slot />{computedTarget === '_blank' && <span class="sr-only"> (opens in a new tab)</span>}</a>
 
 <style>
   @layer components {
     a.anchor {
-      --_anchor-fg: var(--color-text-primary, var(--label-primary, currentColor));
-      --_anchor-fg-muted: var(--color-text-secondary, var(--label-tertiary, currentColor));
-      --_anchor-fg-accent: var(--color-text-accent, var(--accent, oklch(0.62 0.19 25)));
-      --_anchor-fg-inverse: var(--color-text-inverse, var(--button-primary-text, oklch(0.985 0 0)));
+      --_anchor-fg: var(--color-text-primary, currentColor);
+      --_anchor-fg-muted: var(--color-text-secondary, currentColor);
+      --_anchor-fg-accent: var(--color-text-accent, var(--accent));
+      --_anchor-fg-inverse: var(--color-text-inverse);
       --_anchor-bg-surface: var(--fill-tertiary, oklch(0.57 0.01 285 / 0.12));
       --_anchor-bg-hover: oklch(0.57 0.01 285 / 0.18);
-      --_anchor-bg-cta: var(--button-primary-background, var(--color-card-dark, oklch(0.2 0 271)));
-      --_anchor-bg-cta-hover: var(--button-primary-hover-background, var(--_anchor-fg-accent));
-      --_anchor-border: var(--color-border-card, var(--fill-border, oklch(0.57 0.01 285 / 0.2)));
-      --_anchor-ring: var(--focus, var(--ring, var(--_anchor-fg-accent)));
+      --_anchor-bg-cta: var(--color-card-dark);
+      --_anchor-bg-cta-hover: var(--_anchor-fg-accent);
+      --_anchor-border: var(--color-border-card);
+      --_anchor-ring: var(--focus-color, var(--_anchor-fg-accent));
       --_anchor-duration: var(--duration-micro-x2, 160ms);
       --_anchor-ease: var(--easing-ease-out, cubic-bezier(0, 0, 0.4, 1));
 

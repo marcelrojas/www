@@ -38,7 +38,7 @@ const translatePath = useTranslatedPath(locale);
       <nav aria-label="Legal">
         <ul>
           <li>
-            <Anchor rel="privacy-policy" href={translatePath('/privacy-policy')}>{t('footer.privacy')}</Anchor>
+            <Anchor rel="privacy-policy" href={translatePath('/privacy-policy/')}>{t('footer.privacy')}</Anchor>
           </li>
         </ul>
       </nav>
@@ -52,7 +52,6 @@ const translatePath = useTranslatedPath(locale);
   @layer components {
     footer#footer {
       contain: layout paint;
-      content-visibility: auto;
       user-select: none;
 
       & > div.content {

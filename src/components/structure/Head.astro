@@ -11,6 +11,10 @@ interface Props {
   description: string;
   image?: ImageMetadata | string;
   lang?: 'en' | 'es';
+  ogType?: 'website' | 'article';
+  canonicalOrigin?: string;
+  noindex?: boolean;
+  hasAlternateLang?: boolean;
 }
 
 const FallbackImage = '/og.png';
@@ -18,19 +22,30 @@ const {
   title,
   description,
   image = FallbackImage,
-  lang = 'en'
+  lang = 'en',
+  ogType = 'website',
+  canonicalOrigin,
+  noindex = false,
+  hasAlternateLang,
 } = Astro.props;
 
 const ogLocale = lang === 'es' ? 'es_VE' : 'en_US';
-const siteOrigin = Astro.site ?? new URL('https://marcelrojas.net');
+const siteOrigin = canonicalOrigin ? new URL(canonicalOrigin) : (Astro.site ?? new URL('https://marcelrojas.net'));
 
-const pathname = Astro.url.pathname
+const rawPath = Astro.url.pathname
   .replace(/^\/index\.html$/, '/')
   .replace(/\.html$/, '');
+const normalizedPath = canonicalOrigin
+  ? rawPath.replace(/^\/subdomains\/[^/]+/, '') || '/'
+  : rawPath;
+const pathname = normalizedPath.endsWith('/') ? normalizedPath : `${normalizedPath}/`;
 const canonicalURL = new URL(pathname, siteOrigin);
 const localeMatch = pathname.match(/^\/(es)(\/.*)?$/);
 const basePath = localeMatch ? (localeMatch[2] || '/') : pathname;
-const esPath = basePath === '/' ? '/es' : `/es${basePath}`;
+const esPath = basePath === '/' ? '/es/' : `/es${basePath}`;
+
+// Only emit hreflang alternates where a Spanish mirror actually exists (currently home route).
+const emitAlternates = hasAlternateLang ?? (!canonicalOrigin && basePath === '/');
 
 const imageSrc = typeof image === 'string' ? image : image.src;
 const ogImageURL = new URL(imageSrc, siteOrigin);
@@ -39,9 +54,12 @@ const ogImageURL = new URL(imageSrc, siteOrigin);
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover, interactive-widget=resizes-content" />
+  <meta name="color-scheme" content="light dark" />
+  <meta name="text-scale" content="scale" />
   <title>{title}</title>
   <meta name="title" content={title} />
   <meta name="description" content={description} />
+  {noindex && <meta name="robots" content="noindex" />}
   <meta name="generator" content={Astro.generator} />
   <meta name="author" content={SITE_AUTHOR} />
   <meta name="keywords" content={SITE_KEYWORDS.join(', ')} />
@@ -50,12 +68,16 @@ const ogImageURL = new URL(imageSrc, siteOrigin);
   <link rel="preload" href="/fonts/GeistMono.woff2" as="font" type="font/woff2" crossorigin="anonymous" />
 
   <link rel="canonical" href={canonicalURL} />
-  <link rel="alternate" hreflang="en" href={new URL(basePath, siteOrigin)} />
-  <link rel="alternate" hreflang="es" href={new URL(esPath, siteOrigin)} />
-  <link rel="alternate" hreflang="x-default" href={new URL(basePath, siteOrigin)} />
+  {emitAlternates && (
+    <>
+      <link rel="alternate" hreflang="en" href={new URL(basePath, siteOrigin)} />
+      <link rel="alternate" hreflang="es" href={new URL(esPath, siteOrigin)} />
+      <link rel="alternate" hreflang="x-default" href={new URL(basePath, siteOrigin)} />
+    </>
+  )}
 
   <link rel="icon" type="image/svg+xml" sizes="any" href="/favicon.svg" />
-  <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.svg" />
+  <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
   <link rel="manifest" href="/manifest.webmanifest" crossorigin="anonymous" />
 
   <meta name="theme-color" media="(prefers-color-scheme: light)" content="#f6f6f5" />
@@ -64,52 +86,62 @@ const ogImageURL = new URL(imageSrc, siteOrigin);
   <link rel="sitemap" href="/sitemap-index.xml" />
   <link rel="alternate" type="application/rss+xml" title={SITE_TITLE} href={new URL('blog/rss.xml', siteOrigin)} />
   <link rel="search" type="application/opensearchdescription+xml" title={`Search ${SITE_TITLE}`} href="/opensearch.xml" />
-  <link rel="privacy-policy" href="/privacy-policy" />
+  <link rel="privacy-policy" href="/privacy-policy/" />
 
   <meta name="apple-mobile-web-app-title" content={SITE_TITLE} />
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
 
   <!-- OpenGraph / GEO Metadata -->
-  <meta property="og:type" content="website" />
+  <meta property="og:type" content={ogType} />
   <meta property="og:site_name" content={SITE_TITLE} />
   <meta property="og:url" content={canonicalURL} />
   <meta property="og:title" content={title} />
   <meta property="og:description" content={description} />
   <meta property="og:image" content={ogImageURL} />
   <meta property="og:locale" content={ogLocale} />
-  {ogLocale === 'en_US' && <meta property="og:locale:alternate" content="es_VE" />}
-  {ogLocale === 'es_VE' && <meta property="og:locale:alternate" content="en_US" />}
+  {emitAlternates && ogLocale === 'en_US' && <meta property="og:locale:alternate" content="es_VE" />}
+  {emitAlternates && ogLocale === 'es_VE' && <meta property="og:locale:alternate" content="en_US" />}
 
-  <meta property="twitter:card" content="summary_large_image" />
-  <meta property="twitter:creator" content="@whyismarcel" />
-  <meta property="twitter:title" content={title} />
-  <meta property="twitter:description" content={description} />
-  <meta property="twitter:image" content={ogImageURL} />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:creator" content="@whyismarcel" />
+  <meta name="twitter:title" content={title} />
+  <meta name="twitter:description" content={description} />
+  <meta name="twitter:image" content={ogImageURL} />
 
-  <!-- Analytics -->
+  <!-- Analytics (Partytown kept; prevent initial pageview double-count with ClientRouter) -->
   <script type="text/partytown" async src="https://www.googletagmanager.com/gtag/js?id=G-42TF8GHE8N"></script>
   <script type="text/partytown">
     window.dataLayer = window.dataLayer || [];
     function gtag(){dataLayer.push(arguments);}
     gtag('js', new Date());
-    gtag('config', 'G-42TF8GHE8N');
+    gtag('config', 'G-42TF8GHE8N', { send_page_view: false });
   </script>
   <script is:inline>
     document.addEventListener('astro:page-load', () => {
       if (typeof window.gtag === 'function') {
-        window.gtag('config', 'G-42TF8GHE8N', {
+        window.gtag('event', 'page_view', {
           page_path: window.location.pathname,
+          page_location: window.location.href,
+          page_title: document.title,
         });
       }
     });
   </script>
 
-  <!-- Forms -->
-  <script type="text/partytown" async src="https://tally.so/widgets/embed.js"></script>
+  <!-- Forms (loaded natively outside Partytown so data-tally-open click handlers attach reliably) -->
+  <script defer src="https://tally.so/widgets/embed.js"></script>
 
   <!-- Structured Data for AEO / GEO Answer Engines -->
   <Schema title={title} description={description} canonicalURL={canonicalURL.toString()} lang={lang} />
 
-  <script defer src="/script.js"></script>
+  <script>
+    if ('serviceWorker' in navigator) {
+      window.addEventListener('load', () => {
+        navigator.serviceWorker.register('/sw.js').catch((error) => {
+          console.error('Service worker registration failed:', error);
+        });
+      });
+    }
+  </script>
   <ClientRouter fallback="animate" />
 </head>

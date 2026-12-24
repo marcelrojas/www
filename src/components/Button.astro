@@ -50,8 +50,6 @@ const classList = [
     aria-labelledby={labelId}
     aria-current={isActive ? 'true' : undefined}
     disabled={disabled || undefined}
-    aria-disabled={disabled ? 'true' : undefined}
-    tabindex={disabled ? -1 : undefined}
     {...rest}
   />
 ) : (
@@ -62,8 +60,6 @@ const classList = [
     aria-labelledby={labelId}
     aria-current={isActive ? 'true' : undefined}
     disabled={disabled || undefined}
-    aria-disabled={disabled ? 'true' : undefined}
-    tabindex={disabled ? -1 : undefined}
     {...rest}
   >
     <slot />
@@ -84,14 +80,14 @@ const classList = [
       flex-direction: row;
       align-items: center;
       justify-content: center;
+      min-block-size: 24px;
+      min-inline-size: 24px;
       font-family: var(--font-family-mono);
       font-feature-settings: "zero", "tnum";
       font-variant-numeric: tabular-nums;
       font-weight: var(--font-weight-medium);
       letter-spacing: var(--font-tracking-wide);
       text-transform: uppercase;
-      white-space: pre;
-      will-change: background-color, color, opacity;
       transition: background-color 0.15s linear, color 0.15s linear, opacity 0.15s linear;
 
       &:focus-visible {

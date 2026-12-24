@@ -1,21 +1,32 @@
 'use strict';
 
-const CACHE_NAME = 'marcelrojas-cache-v2';
-const ASSETS_TO_CACHE = [
+const CACHE_VERSION = 'v3';
+const SHELL_CACHE = `marcelrojas-shell-${CACHE_VERSION}`;
+const RUNTIME_CACHE = `marcelrojas-runtime-${CACHE_VERSION}`;
+const FONT_CACHE = `marcelrojas-fonts-${CACHE_VERSION}`;
+const ACTIVE_CACHES = new Set([SHELL_CACHE, RUNTIME_CACHE, FONT_CACHE]);
+const MAX_RUNTIME_ENTRIES = 60;
+
+// Keep install precache lean (avoid eagerly downloading ~864 KB of variable fonts).
+const PRECACHE_URLS = [
   '/',
-  '/manifest.webmanifest',
+  '/offline/',
   '/favicon.svg',
-  '/fonts/InterVariable.woff2',
-  '/fonts/GeistMono.woff2',
-  '/fonts/InterVariable-Italic.woff2',
-  '/fonts/GeistMono-Italic.woff2',
+  '/manifest.webmanifest',
 ];
+
+async function trimCache(cacheName, maxEntries) {
+  const cache = await caches.open(cacheName);
+  const keys = await cache.keys();
+  if (keys.length <= maxEntries) return;
+  const excess = keys.slice(0, keys.length - maxEntries);
+  await Promise.all(excess.map((key) => cache.delete(key)));
+}
 
 self.addEventListener('install', (event) => {
   event.waitUntil(
-    caches.open(CACHE_NAME).then((cache) => cache.addAll(ASSETS_TO_CACHE))
+    caches.open(SHELL_CACHE).then((cache) => cache.addAll(PRECACHE_URLS))
   );
-  self.skipWaiting();
 });
 
 self.addEventListener('activate', (event) => {
@@ -23,51 +34,86 @@ self.addEventListener('activate', (event) => {
     caches.keys().then((cacheNames) =>
       Promise.all(
         cacheNames
-          .filter((name) => name !== CACHE_NAME)
+          .filter((name) => !ACTIVE_CACHES.has(name))
           .map((name) => caches.delete(name))
       )
     )
   );
-  self.clients.claim();
 });
 
 self.addEventListener('fetch', (event) => {
-  if (event.request.method !== 'GET') return;
-  if (!event.request.url.startsWith('http')) return;
+  const { request } = event;
+  if (request.method !== 'GET') return;
 
-  if (event.request.mode === 'navigate') {
+  const url = new URL(request.url);
+  if (url.origin !== self.location.origin) return;
+  if (url.pathname === '/sw.js') return;
+
+  // Navigation requests: Network-First with cached page fallback, then /offline/.
+  if (request.mode === 'navigate') {
     event.respondWith(
-      fetch(event.request)
+      fetch(request)
         .then((response) => {
-          if (response && response.status === 200 && response.type === 'basic') {
-            const responseToCache = response.clone();
-            caches.open(CACHE_NAME).then((cache) => cache.put(event.request, responseToCache));
+          if (response && response.ok && response.type === 'basic') {
+            const copy = response.clone();
+            caches.open(RUNTIME_CACHE).then(async (cache) => {
+              await cache.put(request, copy);
+              await trimCache(RUNTIME_CACHE, MAX_RUNTIME_ENTRIES);
+            });
           }
           return response;
         })
-        .catch(() => caches.match(event.request))
+        .catch(async () => {
+          return (
+            (await caches.match(request)) ||
+            (await caches.match('/offline/')) ||
+            (await caches.match('/'))
+          );
+        })
     );
     return;
   }
 
-  event.respondWith(
-    caches.match(event.request).then((cachedResponse) => {
-      if (cachedResponse) {
-        return cachedResponse;
-      }
-
-      return fetch(event.request).then((response) => {
-        if (!response || response.status !== 200 || response.type !== 'basic') {
+  // Immutable hashed Astro bundles and fonts: Cache-First.
+  if (url.pathname.startsWith('/_astro/') || url.pathname.startsWith('/fonts/')) {
+    const targetCache = url.pathname.startsWith('/fonts/') ? FONT_CACHE : RUNTIME_CACHE;
+    event.respondWith(
+      caches.match(request).then((cached) => {
+        if (cached) return cached;
+        return fetch(request).then((response) => {
+          if (response && response.ok && response.type === 'basic') {
+            const copy = response.clone();
+            caches.open(targetCache).then(async (cache) => {
+              await cache.put(request, copy);
+              if (targetCache === RUNTIME_CACHE) {
+                await trimCache(RUNTIME_CACHE, MAX_RUNTIME_ENTRIES);
+              }
+            });
+          }
           return response;
-        }
-
-        const responseToCache = response.clone();
-        caches.open(CACHE_NAME).then((cache) => {
-          cache.put(event.request, responseToCache);
         });
+      })
+    );
+    return;
+  }
 
-        return response;
-      });
+  // Other same-origin static assets (manifest, icons, images): Stale-While-Revalidate.
+  event.respondWith(
+    caches.match(request).then((cached) => {
+      const networkFetch = fetch(request)
+        .then((response) => {
+          if (response && response.ok && response.type === 'basic') {
+            const copy = response.clone();
+            caches.open(RUNTIME_CACHE).then(async (cache) => {
+              await cache.put(request, copy);
+              await trimCache(RUNTIME_CACHE, MAX_RUNTIME_ENTRIES);
+            });
+          }
+          return response;
+        })
+        .catch(() => cached);
+
+      return cached || networkFetch;
     })
   );
 });

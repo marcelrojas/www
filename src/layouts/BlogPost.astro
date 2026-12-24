@@ -9,21 +9,24 @@ import { Image } from 'astro:assets';
 type Props = CollectionEntry<'blog'>['data'];
 
 const { title, description, lang, pubDate, updatedDate, heroImage, editions = [] } = Astro.props;
+const updatedLabel = lang === 'es' ? 'Última actualización el' : 'Last updated on';
 ---
 
-<Layout title={title} description={description} lang={lang}>
-  <article id="blogpost">
-    <picture class="hero-media">
-      {heroImage && <Image width={1020} height={510} src={heroImage} alt="" />}
-    </picture>
+<Layout title={title} description={description} lang={lang} image={heroImage} ogType="article" hasAlternateLang={editions.some((e) => e.lang !== lang)}>
+  <article class="post-article blogpost-article">
+    {heroImage && (
+      <div class="hero-media">
+        <Image width={1020} height={510} src={heroImage} alt={title} loading="eager" fetchpriority="high" />
+      </div>
+    )}
     <div class="prose">
-      <header>
+      <header class="post-header">
         <div class="date">
           <FormattedDate date={pubDate} />
           {
             updatedDate && (
               <span class="last-updated">
-                Last updated on <FormattedDate date={updatedDate} />
+                {' '}{updatedLabel} <FormattedDate date={updatedDate} />
               </span>
             )
           }
@@ -47,71 +50,68 @@ const { title, description, lang, pubDate, updatedDate, heroImage, editions = []
   </article>
 </Layout>
 
-<style is:global>
+<style>
   @layer layout {
-    article#blogpost {
-      width: calc(100% - 2em);
-      max-width: 100%;
+    .post-article {
+      width: 100%;
+      max-inline-size: 720px;
+      margin-inline: auto;
+      padding: clamp(1rem, 3vw, 2rem);
+      color: var(--text-primary);
     }
 
     .hero-media {
       width: 100%;
+      margin-block-end: 1.5rem;
 
       & img {
-        display: block
+        display: block;
+        width: 100%;
+        height: auto;
       }
     }
 
     .prose {
-      width: 720px;
-      max-width: calc(100% - 2em);
-      margin: auto;
-      padding: 1em
+      max-inline-size: 65ch;
+      margin-inline: auto;
+      line-height: 1.6;
+      text-wrap: pretty;
+
+      & :global(p) {
+        margin-block-end: 1.25em;
+        color: var(--text-primary);
+      }
+
+      & :global(p:last-child) {
+        margin-block-end: 0;
+      }
     }
 
-    .header {
-      margin-bottom: 1em;
-      padding: 1em 0;
+    .post-header {
+      margin-bottom: 1.5rem;
+      padding: 1rem 0;
       text-align: center;
-      line-height: 1
+      line-height: 1.2;
     }
 
     .date {
-      margin-bottom: 0.5em
+      margin-bottom: 0.5rem;
     }
 
     .last-updated {
-      font-style: italic
-    }
-
-    & p {
-      margin-bottom: 1em;
-      color: hsl(0, 0%, 12%);
-
-      &:first-of-type {
-        margin-block-start: 0;
-      }
-
-      &:last-of-type {
-        margin-block-end: 32px;
-      }
-    }
-
-    p + p {
-      margin-top: 2lh;
-    }
-
-    .prose p {
-      margin-bottom: 2em
+      font-style: italic;
+      font-size: var(--font-size-14);
+      color: var(--text-secondary);
     }
 
     .editions {
       display: flex;
       flex-wrap: wrap;
       align-items: center;
+      justify-content: center;
       column-gap: 1.5em;
       row-gap: 0.5em;
-      margin-block-start: 0.5em;
+      margin-block-start: 0.75em;
       padding: 0;
       list-style: none;
       font-family: var(--font-family-mono);
@@ -128,148 +128,7 @@ const { title, description, lang, pubDate, updatedDate, heroImage, editions = []
       & .translator {
         text-transform: none;
         letter-spacing: normal;
-        opacity: 0.6;
-      }
-    }
-  }
-
-  section {
-    page-break-after: always;
-    break-after: page
-  }
-
-  @page {
-    size: landscape;
-    margin: 2cm
-  }
-
-  @media print {
-    button {
-      display: none
-    }
-  }
-
-
-
-
-  @layer components {
-    article {
-      display: grid;
-      gap: 2.5rem;
-      max-inline-size: 720px;
-      padding: 2rem;
-      background-color: var(--color-canvas);
-      color: var(--color-surface);
-      letter-spacing: var(--type-tracking);
-      line-height: var(--type-leading);
-      font-weight: var(--type-weight);
-    }
-
-    /* Tipografía Estructurada (Naming Structure) */
-    .naming-structure {
-      display: grid;
-      gap: 0.5rem;
-      text-align: start;
-
-      .brand-tag {
-        font-size: var(--scale-3);
-        text-transform: capitalize;
-      }
-
-      .title-en {
-        font-size: clamp(var(--scale-3), 5vw, var(--scale-4));
-        text-wrap: balance;
-      }
-
-      .title-ja, .spec-inline {
-        font-family: var(--font-cjk);
-        /* Reducción proporcional óptica del 85% para caracteres japoneses */
-        font-size: calc(var(--scale-3) * 0.85);
-      }
-
-      .spec-inline {
-        font-size: calc(var(--scale-3) * 0.95);
-        display: flex;
-        flex-direction: column;
-        gap: 0.25rem;
-      }
-    }
-
-    /* Bloque de Información Cuadriculado (Information Block Structure) */
-    .info-block {
-      border: var(--rule-solid);
-      display: grid;
-      grid-template-rows: auto auto auto;
-
-      .block-row {
-        display: grid;
-        border-block-end: var(--rule-solid);
-      }
-
-      .id-row {
-        grid-template-columns: auto 1fr;
-        align-items: center;
-        padding: 0.5rem 1rem;
-        gap: 1.5rem;
-
-        .article-code {
-          font-size: var(--scale-3);
-          font-variant-numeric: tabular-nums;
-        }
-
-        .meta-data {
-          font-size: var(--scale-1);
-          text-align: start;
-          text-transform: uppercase;
-        }
-      }
-
-      .pictogram-row {
-        grid-template-columns: repeat(4, 1fr);
-
-        .pictogram-cell {
-          padding: 0.75rem;
-          display: grid;
-          place-items: center;
-          border-inline-end: var(--rule-solid);
-
-          &:last-child {
-            border-inline-end: none;
-          }
-
-          svg {
-            inline-size: 2rem;
-            block-size: 2rem;
-          }
-        }
-      }
-
-      .barcode-area {
-        padding: 0.75rem 1rem;
-        display: flex;
-        flex-direction: column;
-        gap: 0.35rem;
-
-        .barcode-graphic {
-          block-size: 2rem;
-          background: repeating-linear-gradient(
-            to right,
-            var(--color-surface) 0px,
-            var(--color-surface) 2px,
-            transparent 2px,
-            transparent 4px,
-            var(--color-surface) 4px,
-            var(--color-surface) 7px,
-            transparent 7px,
-            transparent 9px
-          );
-        }
-
-        .barcode-value {
-          font-size: var(--scale-1);
-          font-variant-numeric: tabular-nums;
-          letter-spacing: 0.05em;
-        }
+        color: var(--text-secondary);
       }
     }
   }

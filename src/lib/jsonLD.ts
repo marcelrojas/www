@@ -1,4 +1,4 @@
-import { slugify } from './utils';
+import { SITE_URL } from '@src/types/consts';
 
 export interface JsonLdOptions {
   title: string;
@@ -54,15 +54,17 @@ export function generateJsonLd(options: JsonLdOptions): string {
         dateModified,
         author: {
           '@type': 'Person',
+          '@id': `${SITE_URL}/#identity`,
           name: author,
-          url: `${url}/author/${slugify(author)}`,
+          url: SITE_URL,
         },
         publisher: {
-          '@type': 'Organization',
+          '@type': 'Person',
+          '@id': `${SITE_URL}/#identity`,
           name: siteName,
-          logo: {
+          image: {
             '@type': 'ImageObject',
-            url: `${url}/logo.png`,
+            url: `${SITE_URL}/og.png`,
           },
         },
       },

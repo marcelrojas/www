@@ -36,7 +36,7 @@ const {
       <dt>Música</dt>
       <dd><Anchor href={SUBDOMAIN_SOUND}>sound.marcelrojas.net</Anchor></dd>
       <dt>Currículum</dt>
-      <dd><Button as="button" command="show-modal" commandfor="cvDialog" class="audio_trigger">Ver CV completo</Button></dd>
+      <dd><Button as="button" type="button" command="show-modal" commandfor="cvDialog" class="audio_trigger">Ver CV completo</Button></dd>
     </dl>
   </section>
 
@@ -51,7 +51,7 @@ const {
     <aside aria-label="Especificación del sistema" class="sys-note">
       <p>
         Arquitectura estática. Cero sobrecarga en tiempo de ejecución.<br />
-        Explora el <a href="/colophon">colofón</a> y el <a href="/impressum">aviso legal</a>.
+        Explora el <a href="/colophon/">colofón</a> y el <a href="/impressum/">aviso legal</a>.
       </p>
     </aside>
   </section>
@@ -59,14 +59,14 @@ const {
   <section aria-labelledby="services-heading" class="column-services actions">
     <h2 id="services-heading" class="section-heading dotted-divider">Servicios</h2>
 
-    <Anchor href="/services">Explora todos mis servicios y mi forma de trabajo →</Anchor>
+    <Anchor href="/services/">Explora todos mis servicios y mi forma de trabajo →</Anchor>
     <Anchor href={SOCIAL_CONTRA}>Contrátame en Contra</Anchor>
 
     <div aria-label="Mi propósito">
       <p>
-        <span aria-hidden="true" class="sr-only">Crear aplicaciones y sitios web</span>
-        <span aria-hidden="true">.</span>
-        <span class="sr-only">.</span>
+        <span>Crear aplicaciones y sitios web</span>
+        <span>.</span>
+        <span>.</span>
       </p>
     </div>
   </section>
@@ -75,7 +75,7 @@ const {
     <h2 id="portfolio-heading" class="section-heading dotted-divider">Portafolio</h2>
 
     <a
-      href="/portfolio"
+      href="/portfolio/"
       id="portfolio-2026"
       class="portfolio-card"
       aria-label="Entrar al Portafolio 2026 - Muestra de diseño"
@@ -135,23 +135,23 @@ const {
           <path d="M99 123h14" stroke="white" stroke-width="2" stroke-dasharray="2 2" />
 
           <rect x="0" y="185" width="220" height="80" fill="var(--color-card-dark)" />
-          <text x="12" y="232" fill="var(--color-text-inverse)" font-family="var(--font-sans)" font-weight="800" font-size="18" letter-spacing="0.5">
+          <text x="12" y="232" fill="var(--color-text-inverse)" font-family="var(--font-family-sans)" font-weight="800" font-size="18" letter-spacing="0.5">
             Entrar
           </text>
-          <text x="12" y="253" fill="var(--color-text-inverse)" font-family="var(--font-sans)" font-weight="800" font-size="18" letter-spacing="0.5">
-            Portafolio <tspan fill="var(--color-text-accent)">2026</tspan>
+          <text x="12" y="253" fill="var(--color-text-inverse)" font-family="var(--font-family-sans)" font-weight="800" font-size="18" letter-spacing="0.5">
+            Portafolio <tspan fill="var(--color-text-accent-dark)">2026</tspan>
           </text>
         </g>
       </svg>
     </a>
 
-    <Anchor href="/portfolio" class="archive-link">Archivo de portafolio 2026–2027</Anchor>
+    <Anchor href="/portfolio/" class="archive-link">Archivo de portafolio 2026–2027</Anchor>
   </section>
 
-  <dialog id="cvDialog" aria-labelledby="cv-name" aria-describedby="cv-role">
+  <dialog id="cvDialog" closedby="any" aria-labelledby="cv-name" aria-describedby="cv-role">
     <article class="cv-container">
       <header class="cv-header">
-        <h3 id="cv-name">Marcel Rojas</h3>
+        <h1 id="cv-name">Marcel Rojas</h1>
         <p id="cv-role" class="role">Desarrollador Web, Diseñador UI/UX, Administrador y Creador Open Source</p>
         <address class="contact-info">
           <span>Anzoátegui, Venezuela</span> • <Anchor href={SOCIAL_LINKEDIN}>LinkedIn</Anchor>
@@ -160,12 +160,12 @@ const {
 
       <div class="cv-body">
         <section>
-          <h4>Perfil</h4>
+          <h2>Perfil</h2>
           <p>Desarrollador y diseñador multidisciplinario enfocado en el ecosistema JAMstack, creando experiencias digitales rápidas, accesibles e interactivas. Con experiencia en arquitectura orientada a componentes y escritura técnica.</p>
         </section>
 
         <section>
-          <h4>Experiencia Técnica</h4>
+          <h2>Experiencia Técnica</h2>
           <ul class="skills-list">
             <li><strong>Lenguajes principales:</strong> JavaScript, TypeScript, HTML, CSS, C++, Python, Rust.</li>
             <li><strong>Frameworks y librerías:</strong> Astro, Svelte, React, Vue, Next.js, Nuxt, Tailwind CSS, shadcn/ui.</li>
@@ -175,7 +175,7 @@ const {
         </section>
 
         <section>
-          <h4>Destacados y Contribuciones</h4>
+          <h2>Destacados y Contribuciones</h2>
           <ul class="experience-list">
             <li>
               <strong>Escritor Técnico — <Anchor href={SOCIAL_CSS_TRICKS}>CSS-Tricks</Anchor></strong>
@@ -191,7 +191,7 @@ const {
 
       <footer class="cv-footer">
         <Anchor href={SUBDOMAIN_CURRICULUM}>Abrir versión imprimible del CV</Anchor>
-        <Button as="button" commandfor="cvDialog" command="close">Cerrar CV</Button>
+        <Button as="button" type="button" commandfor="cvDialog" command="close">Cerrar CV</Button>
       </footer>
     </article>
   </dialog>
@@ -218,26 +218,28 @@ const {
     }
 
     dialog#cvDialog {
-      width: 100%;
-      max-width: 650px;
+      width: min(calc(100% - 2rem), 650px);
+      background-color: var(--background-primary);
+      color: var(--text-primary);
+      border: 1px solid var(--border-color);
 
       &::backdrop {
-        background: rgba(0, 0, 0, 0.6);
+        background: oklab(0.1 0 0 / 0.6);
         backdrop-filter: blur(4px);
       }
 
       & > article.cv-container {
-        padding: 2.5rem;
+        padding: clamp(1.25rem, 4vw, 2.5rem);
         display: flex;
         flex-direction: column;
         gap: 2rem;
-        max-height: 85vh;
+        max-height: 85dvh;
         overflow-y: auto;
 
         & header.cv-header {
           padding-bottom: 1.5rem;
 
-          & h3 {
+          & h1 {
             font-size: 2rem;
             font-weight: 700;
             line-height: 1.2;
@@ -265,7 +267,7 @@ const {
           flex-direction: column;
           gap: 1.75rem;
 
-          & h4 {
+          & h2 {
             font-size: 1.125rem;
             text-transform: uppercase;
             letter-spacing: 0.05em;
@@ -354,7 +356,7 @@ const {
     a.archive-link {
       display: inline-block;
       margin-block-start: var(--space-sm);
-      font-size: 0.65rem;
+      font-size: 0.75rem;
       letter-spacing: 0.03em;
       color: var(--color-text-accent);
       border-block-start: 1px dotted var(--color-border-dotted);

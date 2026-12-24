@@ -1,0 +1,23 @@
+---
+import Layout from '@layouts/Layout.astro';
+import {
+  getLocaleStaticPaths,
+  resolveLocale,
+  getDictionary,
+  localizePath,
+} from '@lib/i18n';
+
+export const getStaticPaths = getLocaleStaticPaths;
+
+const locale = resolveLocale(Astro.params.locale);
+const t = getDictionary(locale);
+---
+
+<Layout title={t.home.title} description={t.home.title} lang={locale}>
+  <section>
+    <h1>{t.home.title}</h1>
+    <a href={localizePath('/portfolio/', locale)}>
+      {t.home.cta}
+    </a>
+  </section>
+</Layout>

@@ -7,21 +7,24 @@ import FormattedDate from '@components/FormattedDate.astro';
 type Props = CollectionEntry<'portfolio'>['data'];
 
 const { title, description, lang, pubDate, updatedDate, heroImage } = Astro.props;
+const updatedLabel = lang === 'es' ? 'Última actualización el' : 'Last updated on';
 ---
 
-<Layout title={title} description={description} lang={lang}>
-  <article id="blogpost">
-    <picture class="hero-media">
-      {heroImage && <Image width={1020} height={510} src={heroImage} alt="" />}
-    </picture>
+<Layout title={title} description={description} lang={lang} image={heroImage} ogType="article" hasAlternateLang={false}>
+  <article class="post-article showcase-article">
+    {heroImage && (
+      <div class="hero-media">
+        <Image width={1020} height={510} src={heroImage} alt={title} loading="eager" fetchpriority="high" />
+      </div>
+    )}
     <div class="prose">
-      <header>
+      <header class="post-header">
         <div class="date">
           <FormattedDate date={pubDate} />
           {
             updatedDate && (
               <span class="last-updated">
-                Last updated on <FormattedDate date={updatedDate} />
+                {' '}{updatedLabel} <FormattedDate date={updatedDate} />
               </span>
             )
           }
@@ -36,52 +39,44 @@ const { title, description, lang, pubDate, updatedDate, heroImage } = Astro.prop
 
 <style>
   @layer layout {
-    article#blogpost {
-      width: calc(100% - 2em);
-      max-width: 100%
+    .post-article {
+      width: 100%;
+      max-inline-size: 720px;
+      margin-inline: auto;
+      padding: clamp(1rem, 3vw, 2rem);
+      color: var(--text-primary);
     }
     .hero-media {
       width: 100%;
+      margin-block-end: 1.5rem;
       & img {
-        display: block
+        display: block;
+        width: 100%;
+        height: auto;
       }
     }
     .prose {
-      width: 720px;
-      max-width: calc(100% - 2em);
-      margin: auto;
-      padding: 1em
+      max-inline-size: 65ch;
+      margin-inline: auto;
+      line-height: 1.6;
+      text-wrap: pretty;
+      & :global(p) {
+        margin-block-end: 1.25em;
+      }
     }
-    .header {
-      margin-bottom: 1em;
-      padding: 1em 0;
+    .post-header {
+      margin-bottom: 1.5rem;
+      padding: 1rem 0;
       text-align: center;
-      line-height: 1
+      line-height: 1.2;
     }
     .date {
-      margin-bottom: 0.5em
+      margin-bottom: 0.5rem;
     }
     .last-updated {
-      font-style: italic
-    }
-    p {
-      margin-bottom: 1em
-    }
-    .prose p {
-      margin-bottom: 2em
-    }
-  }
-  section {
-    page-break-after: always;
-    break-after: page
-  }
-  @page {
-    size: landscape;
-    margin: 2cm
-  }
-  @media print {
-    button {
-      display: none
+      font-style: italic;
+      font-size: var(--font-size-14);
+      color: var(--text-secondary);
     }
   }
 </style>

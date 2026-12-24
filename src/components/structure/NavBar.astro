@@ -6,25 +6,30 @@ const locale = Astro.currentLocale ?? 'en';
 const t = useTranslations(locale);
 const translatePath = useTranslatedPath(locale);
 
-const anchors: Array<{ href: string; key: UIKey }> = [
-  { href: '/blog', key: 'nav.blog' },
-  { href: '/resources', key: 'nav.resources' },
+const anchors: Array<{ href: string; label?: string; key?: UIKey }> = [
+  { href: '/', key: 'nav.about' },
+  { href: '/portfolio/', label: 'Portfolio' },
+  { href: '/services/', label: 'Services' },
+  { href: '/blog/', key: 'nav.blog' },
+  { href: '/resources/', key: 'nav.resources' },
 ];
 
-const currentPath = Astro.url.pathname.replace(/\/$/, '') || '/';
+const normalize = (path: string) => (path.replace(/\/+$/, '') || '/');
+const currentPath = normalize(Astro.url.pathname);
 ---
 
 <nav id="haptic-nav" class="navbar" aria-label="Main">
   <ul>
     {anchors.map((link) => {
       const localizedHref = translatePath(link.href);
+      const normalizedTarget = normalize(localizedHref);
       const isActive =
-        currentPath === localizedHref ||
-        (link.href !== '/' && currentPath.startsWith(localizedHref));
+        currentPath === normalizedTarget ||
+        (normalizedTarget !== '/' && currentPath.startsWith(`${normalizedTarget}/`));
       return (
         <li>
           <Anchor href={localizedHref} aria-current={isActive ? 'page' : undefined}>
-            {t(link.key)}
+            {link.key ? t(link.key) : link.label}
           </Anchor>
         </li>
       );

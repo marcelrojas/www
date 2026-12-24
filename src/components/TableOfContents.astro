@@ -3,19 +3,22 @@ import type { MarkdownHeading } from 'astro';
 import Anchor from '@components/Anchor.astro';
 
 interface Props {
-  headings: MarkdownHeading[]; // Recibe los encabezados extraídos por Astro
-  srOnlyHeading?: boolean;    // Oculta el encabezado visualmente, por defecto false
-  variant?: 'page' |'article'; // Define el diseño, por defecto 'page'
-  class?: string;              // Permite pasar clases extra desde el padre
+  headings: MarkdownHeading[];
+  srOnlyHeading?: boolean;
+  variant?: 'page' | 'article';
+  class?: string;
+  lang?: 'en' | 'es';
 }
 
 const {
   headings = [],
   srOnlyHeading = false,
   variant = 'page',
-  class: className = ''
+  class: className = '',
+  lang = Astro.currentLocale === 'es' ? 'es' : 'en',
 } = Astro.props;
 
+const headingLabel = lang === 'es' ? 'Tabla de contenidos' : 'Table of contents';
 const maxDepth = variant === 'page' ? 2 : 3;
 
 const filteredHeadings = headings.filter(
@@ -25,7 +28,7 @@ const filteredHeadings = headings.filter(
 
 <aside id="sidebar-toc" class:list={['toc-wrapper', `toc-wrapper--${variant}`, className]}>
   <nav class="table-of-contents" aria-labelledby="toc-heading">
-    <h3 id="toc-heading" class:list={['table-of-contents__heading', { 'sr-only': srOnlyHeading }]}>Tabla de contenidos</h3>
+    <h3 id="toc-heading" class:list={['table-of-contents__heading', { 'sr-only': srOnlyHeading }]}>{headingLabel}</h3>
 
     {filteredHeadings.length > 0 && (
       <ol class="table-of-contents__list">
@@ -41,9 +44,8 @@ const filteredHeadings = headings.filter(
 
 <style is:global>
   aside#sidebar-toc {
-    direction: ltr;
     vertical-align: baseline;
-    width: stretch;
+    inline-size: 100%;
 
     & nav.table-of-contents {
 

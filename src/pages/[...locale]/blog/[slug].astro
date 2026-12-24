@@ -1,0 +1,29 @@
+---
+import { getCollection, render } from 'astro:content';
+import BlogPost from '@layouts/BlogPost.astro';
+import { LOCALES, DEFAULT_LOCALE, resolveLocale } from '@lib/i18n';
+
+export async function getStaticPaths() {
+  const posts = await getCollection('blog');
+
+  return LOCALES.flatMap((locale) =>
+    posts
+      .filter((post) => post.id.startsWith(`${locale}/`))
+      .map((post) => ({
+        params: {
+          locale: locale === DEFAULT_LOCALE ? undefined : locale,
+          slug: post.id.replace(`${locale}/`, ''),
+        },
+        props: { post },
+      }))
+  );
+}
+
+const locale = resolveLocale(Astro.params.locale);
+const { post } = Astro.props;
+const { Content } = await render(post);
+---
+
+<BlogPost {...post.data} lang={locale}>
+  <Content />
+</BlogPost>

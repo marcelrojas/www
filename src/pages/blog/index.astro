@@ -12,7 +12,7 @@ const posts = (await getCollection('blog', ({ data }) => !data.draft)).map(post 
   title: post.data.title,
   description: post.data.description,
   date: post.data.pubDate,
-  href: `/blog/${post.id}`,
+  href: `/blog/${post.id}/`,
   external: false,
 }));
 
@@ -26,6 +26,7 @@ const external = Object.values(featured).map(item => ({
 
 const timeline = [...posts, ...external].sort((a, b) => b.date.valueOf() - a.date.valueOf());
 const byYear = Object.groupBy(timeline, item => item.date.getFullYear());
+const yearEntries = Object.entries(byYear).sort(([a], [b]) => Number(b) - Number(a));
 
 const {
   title = 'Blog',
@@ -40,12 +41,12 @@ const {
 >
   <PageHeader screen_title={screen_title} />
 
-  <section id="post-list" role="feed" aria-busy="false" aria-labelledby="posts-heading">
+  <section id="post-list" aria-labelledby="posts-heading">
     <div class="content">
       <h2 id="posts-heading" class="section-heading">List of blog articles</h2>
       <p>{description}</p>
 
-      {Object.entries(byYear).map(([year, items]) => (
+      {yearEntries.map(([year, items]) => (
         <section aria-labelledby={`year-${year}`}>
           <h2 id={`year-${year}`}>{year}</h2>
 
@@ -55,7 +56,11 @@ const {
                 <h3>{item.title}</h3>
                 {item.description && <p class="summary">{item.description}</p>}
                 <FormattedDate date={item.date} />
-                {item.external && <span class="badge">Externo</span>}
+                {item.external && (
+                  <span class="badge">
+                    External<span class="sr-only"> (opens in a new tab)</span>
+                  </span>
+                )}
               </a>
             </article>
           ))}
@@ -70,8 +75,7 @@ const {
 <style is:global>
   section#post-list {
     position: relative;
-    padding-top: var(--spacing-11);
-    padding-bottom: var(--spacing-11);
+    padding-block: var(--spacing-11);
 
     & > div.content {
       display: flex;
@@ -80,86 +84,74 @@ const {
       max-width: 980px;
       padding-inline-start: calc(var(--r-sk-sail) + var(--spacing-06));
       padding-inline-end: calc(var(--r-sk-sair) + var(--spacing-06));
-      margin-left: auto;
-      margin-right: auto;
+      margin-inline: auto;
       overflow-wrap: break-word;
       text-wrap: pretty;
 
-      & > section {
+      & > section > article.post-item {
+        position: relative;
+        user-select: none;
 
-
-        & > h2 {
-
-        }
-
-        & > article.post-item {
-          position: relative;
-          overflow: hidden;
-          user-select: none;
-          will-change: transform;
-
-          @starting-style {
-            opacity: 0;
-            transform: translateY(20px);
-          }
+        & > a {
+          color: inherit;
+          display: block;
+          padding: var(--spacing-06);
 
           &:focus-visible {
             outline: 2px solid var(--color-focus);
             outline-offset: 2px;
           }
 
-          & > a {
-            color: inherit;
-            display: block;
-            padding: var(--spacing-06);
+          &:visited {
+            color: var(--accent-visited);
+          }
 
-            &:visited {
-              color: var(--accent-visited);
-            }
+          & > h3 {
+            max-width: 60ch;
+            margin-bottom: var(--spacing-03);
+            font-family: var(--font-family-sans);
+            font-weight: var(--font-weight-medium);
+            font-size: var(--font-size-18);
+            line-height: 1.25;
+            display: -webkit-box;
+            -webkit-box-orient: vertical;
+            -webkit-line-clamp: 3;
+            line-clamp: 3;
+            overflow: hidden;
+            color: var(--label-primary);
+          }
 
-            & > h3 {
-              max-width: 300px;
-              margin-bottom: var(--spacing-03);
-              font-family: var(--font-family-sans);
-              font-weight: var(--font-weight-medium);
-              font-size: var(--font-size-18);
-              line-height: 1;
-              line-clamp: 3;
-              box-orient: vertical;
-              color: var(--label-primary);
-            }
+          & > p.summary {
+            margin-top: var(--spacing-02);
+            margin-bottom: var(--spacing-04);
+            max-width: 60ch;
+            font-family: var(--font-family-sans);
+            font-weight: var(--font-weight-medium);
+            font-size: var(--font-size-14);
+            line-height: 1.5;
+            display: -webkit-box;
+            -webkit-box-orient: vertical;
+            -webkit-line-clamp: 3;
+            line-clamp: 3;
+            overflow: hidden;
+            color: var(--label-secondary);
+          }
 
-            & > p.summary {
-              margin-top: var(--spacing-02);
-              margin-bottom: var(--spacing-04);
-              max-width: 300px;
-              font-family: var(--font-family-sans);
-              font-weight: var(--font-weight-medium);
-              font-size: var(--font-size-14);
-              line-height: var(--line-height-24);
-              line-clamp: 3;
-              box-orient: vertical;
-              color: var(--label-secondary);
-            }
-
-            & > cite.publisher {
-              margin-top: var(--spacing-04);
-              font-family: var(--font-family-sans);
-              font-weight: var(--font-weight-medium);
-              font-size: var(--font-size-12);
-              line-height: var(--font-leading-tight);
-              line-clamp: 1;
-              color: var(--color-label-secondary)
-            }
+          & > cite.publisher {
+            margin-top: var(--spacing-04);
+            font-family: var(--font-family-sans);
+            font-weight: var(--font-weight-medium);
+            font-size: var(--font-size-12);
+            line-height: var(--font-leading-tight);
+            display: -webkit-box;
+            -webkit-box-orient: vertical;
+            -webkit-line-clamp: 1;
+            line-clamp: 1;
+            overflow: hidden;
+            color: var(--color-label-secondary);
           }
         }
       }
-
-      & > :first-child { grid-area: a; }
-      & > :nth-child(2) { grid-area: b; }
-      & > :nth-child(3) { grid-area: c; }
-      & > :nth-child(4) { grid-area: d; }
-      & > :nth-child(5) { grid-area: e; }
     }
   }
 </style>

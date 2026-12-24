@@ -27,11 +27,12 @@ interface Props {
 }
 
 const { title, description, lang } = Astro.props;
+const resolvedLang: 'en' | 'es' = lang === 'es' ? 'es' : 'en';
 ---
 
 <!doctype html>
-<html lang={lang} dir="auto">
-  <Head title={title} description={description} />
+<html lang={resolvedLang} dir="auto">
+  <Head title={title} description={description} lang={resolvedLang} noindex hasAlternateLang={false} />
   <body>
 
     <main id="main" tabindex="-1">
