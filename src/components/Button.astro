@@ -21,7 +21,7 @@ const {
   as = 'button',
   type = 'button',
   action = 'default',
-  size = 'medium',
+  size,
   wide = 'fit',
   class: userClass,
   isActive = false,
@@ -122,8 +122,7 @@ const classList = [
         font-size: var(--font-size-16);
       }
 
-      &.action-default,
-      &.action-neutral {
+      &.action-default {
         background-color: transparent;
         color: var(--btn-fg);
 

@@ -65,7 +65,6 @@
 
   body {
     --global-scrollbar-buffer: 15px;
-    min-height: 100dvh;
     position: relative;
     overflow-wrap: break-word;
     color: var(--color-text-primary);

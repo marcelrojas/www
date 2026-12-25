@@ -9,7 +9,7 @@ const t = useTranslations(locale);
 const translatePath = useTranslatedPath(locale);
 ---
 
-<header id="header">
+<header>
   <div class="content">
     <div class="identity-badge">
       <Anchor href={translatePath('/')} aria-label="Marcel Rojas — Home" class="monogram-link">
@@ -40,9 +40,9 @@ const translatePath = useTranslatedPath(locale);
   </div>
 </header>
 
-<style is:global>
+<style>
   @layer components {
-    header#header {
+    header {
       grid-area: header;
       font-family: var(--font-family-mono);
       line-height: var(--font-leading-normal);

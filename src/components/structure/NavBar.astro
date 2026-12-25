@@ -14,7 +14,7 @@ const normalize = (path: string) => (path.replace(/\/+$/, '') || '/');
 const currentPath = normalize(Astro.url.pathname);
 ---
 
-<nav id="haptic-nav" class="navbar" aria-label="Main">
+<nav id="haptic-nav" aria-label="Main">
   <ul>
     {anchors.map((link) => {
       const localizedHref = translatePath(link.href);
@@ -33,9 +33,9 @@ const currentPath = normalize(Astro.url.pathname);
   </ul>
 </nav>
 
-<style is:global>
+<style>
   @layer components {
-    nav.navbar {
+    nav {
       display: flex;
       align-items: center;
 

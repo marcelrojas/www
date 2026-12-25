@@ -114,18 +114,18 @@ const computedAriaDisabled = ariaDisabledProp ?? (disabled ? 'true' : undefined)
 <style>
   @layer components {
     a.anchor {
-      --_anchor-fg: var(--color-text-primary, currentColor);
-      --_anchor-fg-muted: var(--color-text-secondary, currentColor);
-      --_anchor-fg-accent: var(--color-text-accent, var(--accent));
-      --_anchor-fg-inverse: var(--color-text-inverse);
-      --_anchor-bg-surface: var(--fill-tertiary, oklch(0.57 0.01 285 / 0.12));
-      --_anchor-bg-hover: oklch(0.57 0.01 285 / 0.18);
-      --_anchor-bg-cta: var(--color-card-dark);
-      --_anchor-bg-cta-hover: var(--_anchor-fg-accent);
-      --_anchor-border: var(--color-border-card);
-      --_anchor-ring: var(--focus-color, var(--_anchor-fg-accent));
-      --_anchor-duration: var(--duration-micro-x2, 160ms);
-      --_anchor-ease: var(--easing-ease-out, cubic-bezier(0, 0, 0.4, 1));
+      --anchor-fg: var(--color-text-primary, currentColor);
+      --anchor-fg-muted: var(--color-text-secondary, currentColor);
+      --anchor-fg-accent: var(--color-text-accent, var(--accent));
+      --anchor-fg-inverse: var(--color-text-inverse);
+      --anchor-bg-surface: var(--fill-tertiary, oklch(0.57 0.01 285 / 0.12));
+      --anchor-bg-hover: oklch(0.57 0.01 285 / 0.18);
+      --anchor-bg-cta: var(--color-card-dark);
+      --anchor-bg-cta-hover: var(--_anchor-fg-accent);
+      --anchor-border: var(--color-border-card);
+      --anchor-ring: var(--focus-color, var(--_anchor-fg-accent));
+      --anchor-duration: var(--duration-micro-x2, 160ms);
+      --anchor-ease: var(--easing-ease-out, cubic-bezier(0, 0, 0.4, 1));
 
       display: inline-flex;
       flex-direction: row;
@@ -141,7 +141,7 @@ const computedAriaDisabled = ariaDisabledProp ?? (disabled ? 'true' : undefined)
       letter-spacing: var(--font-tracking-common, -0.01em);
       text-align: center;
       text-decoration: none;
-      color: var(--_anchor-fg);
+      color: var(--anchor-fg);
       fill: currentColor;
       cursor: pointer;
       pointer-events: auto;
@@ -152,21 +152,21 @@ const computedAriaDisabled = ariaDisabledProp ?? (disabled ? 'true' : undefined)
       backface-visibility: hidden;
       -webkit-font-smoothing: antialiased;
       transition:
-        background-color var(--_anchor-duration) var(--_anchor-ease),
-        color var(--_anchor-duration) var(--_anchor-ease),
-        border-color var(--_anchor-duration) var(--_anchor-ease),
-        opacity var(--_anchor-duration) var(--_anchor-ease),
-        transform var(--_anchor-duration) var(--_anchor-ease);
+        background-color var(--anchor-duration) var(--anchor-ease),
+        color var(--anchor-duration) var(--anchor-ease),
+        border-color var(--anchor-duration) var(--anchor-ease),
+        opacity var(--anchor-duration) var(--anchor-ease),
+        transform var(--anchor-duration) var(--anchor-ease);
 
       /* Active / Current route state */
       &:is([aria-current="page"], .is-active) {
         font-weight: var(--font-weight-semibold, 600);
-        color: var(--_anchor-fg-accent);
+        color: var(--anchor-fg-accent);
       }
 
       /* Keyboard accessibility */
       &:focus-visible {
-        outline: 2px solid var(--_anchor-ring);
+        outline: 2px solid var(--anchor-ring);
         outline-offset: 2px;
       }
 
@@ -179,21 +179,21 @@ const computedAriaDisabled = ariaDisabledProp ?? (disabled ? 'true' : undefined)
 
       /* Semantic Actions */
       &.action-default {
-        color: var(--_anchor-fg);
+        color: var(--anchor-fg);
 
         @media (hover: hover) {
           &:hover:not([aria-current="page"]) {
-            color: var(--_anchor-fg-accent);
+            color: var(--anchor-fg-accent);
           }
         }
       }
 
       &.action-neutral {
-        color: var(--_anchor-fg-muted);
+        color: var(--anchor-fg-muted);
 
         @media (hover: hover) {
           &:hover:not([aria-current="page"]) {
-            color: var(--_anchor-fg);
+            color: var(--anchor-fg);
           }
         }
       }
@@ -202,19 +202,19 @@ const computedAriaDisabled = ariaDisabledProp ?? (disabled ? 'true' : undefined)
         padding-block: 0.625rem;
         padding-inline: 1.25rem;
         border-radius: var(--radius-large, 32px);
-        background-color: var(--_anchor-bg-cta);
-        color: var(--_anchor-fg-inverse);
+        background-color: var(--anchor-bg-cta);
+        color: var(--anchor-fg-inverse);
         font-weight: var(--font-weight-medium, 500);
 
         @media (hover: hover) {
           &:hover:not([aria-current="page"]) {
-            background-color: var(--_anchor-bg-cta-hover);
-            color: var(--_anchor-fg-inverse);
+            background-color: var(--anchor-bg-cta-hover);
+            color: var(--anchor-fg-inverse);
           }
         }
 
         &:focus-visible {
-          outline: 2px solid var(--_anchor-ring);
+          outline: 2px solid var(--anchor-ring);
           outline-offset: 3px;
         }
       }
@@ -231,14 +231,14 @@ const computedAriaDisabled = ariaDisabledProp ?? (disabled ? 'true' : undefined)
 
       /* Structural Variants */
       &.variant-platted {
-        border: 1px solid var(--_anchor-border);
+        border: 1px solid var(--anchor-border);
         border-radius: var(--radius-large, 32px);
-        background-color: var(--_anchor-bg-surface);
+        background-color: var(--anchor-bg-surface);
         backdrop-filter: blur(20px);
 
         @media (hover: hover) {
           &:hover:not([aria-current="page"]) {
-            background-color: var(--_anchor-bg-hover);
+            background-color: var(--anchor-bg-hover);
             transform: scale(1.02);
           }
         }
@@ -254,7 +254,7 @@ const computedAriaDisabled = ariaDisabledProp ?? (disabled ? 'true' : undefined)
 
         @media (hover: hover) {
           &:hover:not([aria-current="page"]) {
-            background-color: var(--_anchor-bg-surface);
+            background-color: var(--anchor-bg-surface);
           }
         }
       }

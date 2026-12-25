@@ -15,7 +15,7 @@ const t = useTranslations(locale);
 const translatePath = useTranslatedPath(locale);
 ---
 
-<footer id="footer" aria-label="Site footer" tabindex="-1">
+<footer aria-label="Site footer" tabindex="-1">
   <div class="content">
     <nav class="contact" aria-label="Find me on the web">
       <ul>
@@ -56,32 +56,17 @@ const translatePath = useTranslatedPath(locale);
 
 <style>
   @layer components {
-    footer#footer {
+    footer {
       contain: layout paint;
       user-select: none;
 
       & > div.content {
         display: flex;
         flex-direction: column;
-        align-items: center;
-        justify-content: center;
         gap: 16px;
         padding: 48px 24px 144px;
-        font-family: var(--font-family-mono);
         font-size: var(--font-size-12);
         text-transform: uppercase;
-
-        & a {
-
-          &:hover {
-
-          }
-
-          &:focus-visible {
-            outline: 2px solid currentColor;
-            outline-offset: 4px;
-          }
-        }
 
         @media screen and (width <= 768px) {
 
@@ -106,22 +91,15 @@ const translatePath = useTranslatedPath(locale);
 
         & > div.legal {
           display: flex;
-          flex-direction: column;
-          align-items: center;
+          flex-direction: columns;
           gap: 8px;
           line-height: 1.6;
           letter-spacing: 0.05em;
 
-          & > nav {
-          display: flex;
-          flex-direction: row;
-          align-items: baseline;
-
-            & > ul {
-              display: flex;
-              flex-direction: row;
-              gap: var(--spacing-04);
-            }
+          & > nav ul {
+            display: flex;
+            flex-direction: row;
+            gap: var(--spacing-04);
           }
         }
       }

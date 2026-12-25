@@ -52,7 +52,6 @@ function hrefFor(code: Locale): string {
 
       & > ul {
         display: flex;
-        gap: var(--spacing-02);
 
         & a {
           padding-inline: var(--spacing-02);
@@ -61,7 +60,6 @@ function hrefFor(code: Locale): string {
           font-size: var(--font-size-12);
           line-height: var(--font-leading-normal);
           text-transform: uppercase;
-          text-decoration: none;
           color: var(--text-primary);
 
           &:not([aria-current='page']) {
@@ -70,10 +68,7 @@ function hrefFor(code: Locale): string {
           }
 
           &[aria-current='page'] {
-            font-weight: var(--font-weight-semibold);
             background-color: var(--background-tertiary);
-            text-decoration: underline;
-            text-underline-offset: 4px;
           }
         }
       }
