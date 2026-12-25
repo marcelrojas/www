@@ -12,7 +12,7 @@ const { title, description, lang, pubDate, updatedDate, coverImage } = Astro.pro
 const updatedLabel = lang === 'es' ? 'Última actualización el' : 'Last updated on';
 ---
 
-<Layout title={title} description={description} lang={lang} image={heroImage} ogType="article" hasAlternateLang={false}>
+<Layout title={title} description={description} lang={lang} image={coverImage} ogType="article" hasAlternateLang={false}>
   <article class="post-article showcase-article">
     <header class="post-header">
       <div class="date">
