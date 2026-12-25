@@ -34,16 +34,14 @@ const resolvedLang: 'en' | 'es' = lang === 'es' ? 'es' : 'en';
 <html lang={resolvedLang} dir="auto">
   <Head title={title} description={description} lang={resolvedLang} noindex hasAlternateLang={false} />
   <body>
-
     <main id="main" tabindex="-1">
       <slot />
     </main>
-
   </body>
 </html>
 
-<style is:global>
+<style>
   @layer layout {
-    
+
   }
 </style>

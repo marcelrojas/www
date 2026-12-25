@@ -27,7 +27,6 @@ export const SUBDOMAIN_SOUND = 'https://sound.marcelrojas.net';
 
 export const LOCATION = 'Anzoátegui, Venezuela';
 export const EMAIL = 'bWFyY2Vscm9qYXMya0BnbWFpbC5jb20=';
-export const EMAIL_ADDRESS = 'marcelrojas2k@gmail.com';
 export const PHONE_NUMBER = '+58 412-0107800';
 
 export const SOCIAL_TWITTER = 'https://x.com/whyismarcel';

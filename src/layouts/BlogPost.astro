@@ -14,38 +14,36 @@ const updatedLabel = lang === 'es' ? 'Última actualización el' : 'Last updated
 
 <Layout title={title} description={description} lang={lang} image={heroImage} ogType="article" hasAlternateLang={editions.some((e) => e.lang !== lang)}>
   <article class="post-article blogpost-article">
-    {heroImage && (
+    <!--{heroImage && (
       <div class="hero-media">
         <Image width={1020} height={510} src={heroImage} alt={title} loading="eager" fetchpriority="high" />
       </div>
-    )}
-    <div class="prose">
-      <header class="post-header">
-        <div class="date">
-          <FormattedDate date={pubDate} />
-          {
-            updatedDate && (
-              <span class="last-updated">
-                {' '}{updatedLabel} <FormattedDate date={updatedDate} />
-              </span>
-            )
-          }
-        </div>
-        <h1>{title}</h1>
-        <hr />
-        {editions.length > 0 && (
-          <ul class="editions" aria-label="Available in other languages">
-            {editions.map((edition) => (
-              <li>
-                <Anchor href={edition.url} size="small">{edition.lang.toUpperCase()} — {edition.title}</Anchor>
-                {edition.translatedBy && <span class="translator">· trad. {edition.translatedBy}</span>}
-              </li>
-            ))}
-          </ul>
-        )}
-      </header>
-      <slot />
-    </div>
+    )}-->
+    <header class="post-header">
+      <div class="date">
+        <FormattedDate date={pubDate} />
+        {
+          updatedDate && (
+            <span class="last-updated">
+              {' '}{updatedLabel} <FormattedDate date={updatedDate} />
+            </span>
+          )
+        }
+      </div>
+      <h1>{title}</h1>
+      <hr />
+      {editions.length > 0 && (
+        <ul class="editions" aria-label="Available in other languages">
+          {editions.map((edition) => (
+            <li>
+              <Anchor href={edition.url} size="small">{edition.lang.toUpperCase()} — {edition.title}</Anchor>
+              {edition.translatedBy && <span class="translator">· trad. {edition.translatedBy}</span>}
+            </li>
+          ))}
+        </ul>
+      )}
+    </header>
+    <slot />
     <ArticleFooter />
   </article>
 </Layout>
@@ -53,11 +51,21 @@ const updatedLabel = lang === 'es' ? 'Última actualización el' : 'Last updated
 <style>
   @layer layout {
     .post-article {
-      width: 100%;
       max-inline-size: 720px;
       margin-inline: auto;
       padding: clamp(1rem, 3vw, 2rem);
-      color: var(--text-primary);
+
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: calc(100vw - 100px);
+      height: 100vh;
+      background-color: #fff;
+      overflow-y: scroll;
+      z-index: 3;
+      transform: translate(100vw, 0);
+      border: 1px solid;
+      backface-visibility: hidden;
     }
 
     .hero-media {

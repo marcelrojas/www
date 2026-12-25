@@ -38,6 +38,12 @@ const translatePath = useTranslatedPath(locale);
       <nav aria-label="Legal">
         <ul>
           <li>
+          <Anchor href={translatePath('/colophon/')}>{t('footer.colophon')}</Anchor>
+          </li>
+          <li>
+            <Anchor href={translatePath('/impressum/')}>{t('footer.impressum')}</Anchor>
+          </li>
+          <li>
             <Anchor rel="privacy-policy" href={translatePath('/privacy-policy/')}>{t('footer.privacy')}</Anchor>
           </li>
         </ul>
@@ -48,7 +54,7 @@ const translatePath = useTranslatedPath(locale);
   </div>
 </footer>
 
-<style is:global>
+<style>
   @layer components {
     footer#footer {
       contain: layout paint;
@@ -122,7 +128,3 @@ const translatePath = useTranslatedPath(locale);
     }
   }
 </style>
-
-<script>
-  import '@src/lib/encEmail';
-</script>
