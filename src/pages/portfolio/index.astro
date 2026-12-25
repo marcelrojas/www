@@ -30,11 +30,11 @@ const {
         posts.map((post, index) => (
           <article class="item">
             <figure class="media album-art">
-              {post.data.heroImage && (
+              {post.data.coverImage && (
                 <Image
                   width={720}
                   height={360}
-                  src={post.data.heroImage}
+                  src={post.data.coverImage}
                   loading={index === 0 ? 'eager' : 'lazy'}
                   decoding="async"
                   fetchpriority={index === 0 ? 'high' : 'low'}

@@ -8,7 +8,7 @@ import { Image } from 'astro:assets';
 
 type Props = CollectionEntry<'portfolio'>['data'];
 
-const { title, description, lang, pubDate, updatedDate } = Astro.props;
+const { title, description, lang, pubDate, updatedDate, coverImage } = Astro.props;
 const updatedLabel = lang === 'es' ? 'Última actualización el' : 'Last updated on';
 ---
 

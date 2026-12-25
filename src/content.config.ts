@@ -36,7 +36,7 @@ const portfolio = defineCollection({
     description: z.string(),
     pubDate: z.coerce.date(),
     updatedDate: z.coerce.date().optional(),
-    heroImage: image().optional(),
+    coverImage: image().optional(),
     category: z.string().optional(),
     role: z.string().optional(),
     stack: z.array(z.string()).optional(),
