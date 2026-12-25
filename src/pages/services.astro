@@ -6,8 +6,8 @@ import Anchor from '@components/Anchor.astro';
 import { serializeJsonLd } from '@lib/jsonLD';
 import {
   SITE_TITLE,
-  EMAIL_ADDRESS,
   SOCIAL_CONTRA,
+  EMAIL,
 } from '@src/types/consts';
 
 const {
@@ -116,7 +116,7 @@ const faqs = [
         <p>Full design systems, multi-page JAMstack sites, mobile apps, custom audio tooling, or organizational manuals (MOF) and process audits.</p>
         <Anchor
           wide="fill"
-          href={`mailto:${EMAIL_ADDRESS}?subject=Project%20Inquiry%20—%20marcelrojas.net`}
+          href={`mailto:${EMAIL}?subject=Project%20Inquiry%20—%20marcelrojas.net`}
         >Request a detailed quote →</Anchor>
       </article>
 
@@ -126,7 +126,7 @@ const faqs = [
         <p>Ongoing fractional Design Engineering, systems/IT administration, or operational consulting integrated directly with your team.</p>
         <Anchor
           wide="fill"
-          href={`mailto:${EMAIL_ADDRESS}?subject=Project%20Inquiry%20—%20marcelrojas.net`}
+          href={`mailto:${EMAIL}?subject=Project%20Inquiry%20—%20marcelrojas.net`}
         >Request a detailed quote →</Anchor>
       </article>
     </div>
@@ -138,7 +138,7 @@ const faqs = [
           <Anchor href={SOCIAL_CONTRA}>
             Contra
           </Anchor>{' '}
-          or direct invoice (<Anchor href={`mailto:${EMAIL_ADDRESS}`}>{EMAIL_ADDRESS}</Anchor>).
+          or direct invoice (<Anchor href={`mailto:${EMAIL}`}>{EMAIL}</Anchor>).
         </span>
       </div>
     </div>

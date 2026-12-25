@@ -3,7 +3,7 @@ import Layout from '@layouts/Layout.astro';
 import Anchor from '@components/Anchor.astro';
 import {
   SITE_TITLE,
-  EMAIL_ADDRESS,
+  EMAIL,
   PHONE_NUMBER,
   SITE_URL,
   SUBDOMAIN_CURRICULUM,
@@ -97,7 +97,7 @@ const {
             <dt>Location:</dt>
             <dd>Anzoátegui, Venezuela</dd>
             <dt>E-mail:</dt>
-            <dd><a href={`mailto:${EMAIL_ADDRESS}`}>{EMAIL_ADDRESS}</a></dd>
+            <dd><a href={`mailto:${EMAIL}`}>{EMAIL}</a></dd>
             <dt>Work Phone:</dt>
             <dd><a href={`tel:${PHONE_NUMBER.replace(/[^+\d]/g, '')}`}>{PHONE_NUMBER}</a></dd>
           </dl>
