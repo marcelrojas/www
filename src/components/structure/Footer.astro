@@ -16,41 +16,39 @@ const translatePath = useTranslatedPath(locale);
 ---
 
 <footer aria-label="Site footer" tabindex="-1">
-  <div class="content">
-    <nav class="contact" aria-label="Find me on the web">
+  <nav class="contact" aria-label="Find me on the web">
+    <ul>
+      <li>
+        <Anchor href={SOCIAL_TWITTER}>Twitter</Anchor>
+      </li>
+      <li>
+        <Anchor href={SOCIAL_INSTAGRAM}>Instagram</Anchor>
+      </li>
+      <li>
+        <Anchor href={SOCIAL_YOUTUBE}>YouTube</Anchor>
+      </li>
+      <li>
+        <Anchor href={SOCIAL_GITHUB}>GitHub</Anchor>
+      </li>
+    </ul>
+  </nav>
+
+  <div class="legal">
+    <nav aria-label="Legal">
       <ul>
         <li>
-          <Anchor href={SOCIAL_TWITTER}>Twitter</Anchor>
+          <Anchor href={translatePath('/colophon/')}>{t('footer.colophon')}</Anchor>
         </li>
         <li>
-          <Anchor href={SOCIAL_INSTAGRAM}>Instagram</Anchor>
+          <Anchor href={translatePath('/impressum/')}>{t('footer.impressum')}</Anchor>
         </li>
         <li>
-          <Anchor href={SOCIAL_YOUTUBE}>YouTube</Anchor>
-        </li>
-        <li>
-          <Anchor href={SOCIAL_GITHUB}>GitHub</Anchor>
+          <Anchor rel="privacy-policy" href={translatePath('/privacy-policy/')}>{t('footer.privacy')}</Anchor>
         </li>
       </ul>
     </nav>
 
-    <div class="legal">
-      <nav aria-label="Legal">
-        <ul>
-          <li>
-          <Anchor href={translatePath('/colophon/')}>{t('footer.colophon')}</Anchor>
-          </li>
-          <li>
-            <Anchor href={translatePath('/impressum/')}>{t('footer.impressum')}</Anchor>
-          </li>
-          <li>
-            <Anchor rel="privacy-policy" href={translatePath('/privacy-policy/')}>{t('footer.privacy')}</Anchor>
-          </li>
-        </ul>
-      </nav>
-
-      <small class="copyright">&copy; {COPYRIGHT_YEAR} {COPYRIGHT_NAME}. {t('footer.rights')}</small>
-    </div>
+    <small class="copyright">&copy; {COPYRIGHT_YEAR} {COPYRIGHT_NAME}. {t('footer.rights')}</small>
   </div>
 </footer>
 
@@ -59,48 +57,45 @@ const translatePath = useTranslatedPath(locale);
     footer {
       contain: layout paint;
       user-select: none;
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+      padding: 48px 24px 144px;
+      font-size: var(--font-size-12);
+      text-transform: uppercase;
 
-      & > div.content {
+      @media screen and (width <= 768px) {
+
+      }
+
+      @media screen and (width > 768px) {
+
+      }
+
+      & > nav.contact {
         display: flex;
-        flex-direction: column;
-        gap: 16px;
-        padding: 48px 24px 144px;
-        font-size: var(--font-size-12);
-        text-transform: uppercase;
+        align-items: center;
+        flex-direction: row;
+        gap: 24px;
 
-        @media screen and (width <= 768px) {
-
-        }
-
-        @media screen and (width > 768px) {
-
-        }
-
-        & > nav.contact {
+        & > ul {
           display: flex;
-          align-items: center;
           flex-direction: row;
           gap: 24px;
-
-          & > ul {
-            display: flex;
-            flex-direction: row;
-            gap: 24px;
-          }
         }
+      }
 
-        & > div.legal {
+      & > div.legal {
+        display: flex;
+        flex-direction: columns;
+        gap: 8px;
+        line-height: 1.6;
+        letter-spacing: 0.05em;
+
+        & > nav ul {
           display: flex;
-          flex-direction: columns;
-          gap: 8px;
-          line-height: 1.6;
-          letter-spacing: 0.05em;
-
-          & > nav ul {
-            display: flex;
-            flex-direction: row;
-            gap: var(--spacing-04);
-          }
+          flex-direction: row;
+          gap: var(--spacing-04);
         }
       }
     }
