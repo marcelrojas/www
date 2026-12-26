@@ -10,109 +10,96 @@ const translatePath = useTranslatedPath(locale);
 ---
 
 <header>
-  <div class="content">
-    <div class="identity-badge">
-      <Anchor href={translatePath('/')} aria-label="Marcel Rojas — Home" class="monogram-link">
-        <svg
-          class="monogram-svg"
-          viewBox="0 0 28 28"
-          width="28"
-          height="28"
-          aria-hidden="true"
-          xmlns="http://www.w3.org/2000/svg"
-        >
-          <rect x="2" y="2" width="24" height="24" rx="4" fill="none" stroke="currentColor" stroke-width="2" />
-          <path d="M8 20V8l6 7 6-7v12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
-        </svg>
-      </Anchor>
-      <p class="role-line">UI/UX Designer &amp; Frontend Developer</p>
-      <p class="meta-line">Anzoátegui, Venezuela</p>
-    </div>
-
-    <dl class="stats" aria-label="Status">
-      <div class="stat">
-        <dt>{t('header.time')}</dt>
-        <dd><Clock /></dd>
-      </div>
-    </dl>
-
-    <LangPicker />
+  <div class="identity-badge">
+    <Anchor href={translatePath('/')} aria-label="Marcel Rojas — Home" class="monogram-link">
+      <svg
+        class="monogram-svg"
+        viewBox="0 0 28 28"
+        width="28"
+        height="28"
+        aria-hidden="true"
+        xmlns="http://www.w3.org/2000/svg"
+      >
+        <rect x="2" y="2" width="24" height="24" rx="4" fill="none" stroke="currentColor" stroke-width="2" />
+        <path d="M8 20V8l6 7 6-7v12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+      </svg>
+    </Anchor>
+    <p class="role-line">UI/UX Designer &amp; Frontend Developer</p>
+    <p class="meta-line">Anzoátegui, Venezuela</p>
   </div>
+
+  <dl class="stats" aria-label="Status">
+    <div class="stat">
+      <dt>{t('header.time')}</dt>
+      <dd><Clock /></dd>
+    </div>
+  </dl>
+
+  <LangPicker />
 </header>
 
 <style>
   @layer components {
     header {
-      grid-area: header;
-      font-family: var(--font-family-mono);
-      line-height: var(--font-leading-normal);
+      display: flex;
+      flex-flow: column;
+      gap: 16px;
+      border-bottom: var(--border-width-01) solid var(--border-color);
+      padding-inline: 40px;
+      padding-block: 12px;
 
-      & > div.content {
+      & > a.wordmark {
+        display: inline-flex;
+        align-items: center;
+        font-family: var(--font-family-mono);
+        font-feature-settings: 'zero', 'tnum';
+        font-variant-numeric: tabular-nums;
+        font-size: var(--font-size-12);
+        font-weight: var(--font-weight-semibold);
+        letter-spacing: var(--font-tracking-wide);
+        line-height: var(--font-leading-normal);
+        text-transform: uppercase;
+        white-space: pre;
+      }
+
+      & > dl.stats {
         display: flex;
-        flex-flow: column;
-        gap: 16px;
-        border-bottom: var(--border-width-01) solid var(--border-color);
-        padding-inline: 40px;
-        padding-block: 12px;
+        flex-wrap: wrap;
+        align-items: center;
+        column-gap: 24px;
+        row-gap: 4px;
+        margin: 0;
+        margin-inline-end: auto;
 
-        & > a.wordmark {
-          display: inline-flex;
-          align-items: center;
+        & > div.stat {
+          display: flex;
+          align-items: baseline;
+          gap: 6px;
           font-family: var(--font-family-mono);
-          font-feature-settings: 'zero', 'tnum';
-          font-variant-numeric: tabular-nums;
           font-size: var(--font-size-12);
-          font-weight: var(--font-weight-semibold);
           letter-spacing: var(--font-tracking-wide);
           line-height: var(--font-leading-normal);
           text-transform: uppercase;
           white-space: pre;
-        }
 
-        & > dl.stats {
-          display: flex;
-          flex-wrap: wrap;
-          align-items: center;
-          column-gap: 24px;
-          row-gap: 4px;
-          margin: 0;
-          margin-inline-end: auto;
+          & > dt {
+            opacity: 0.65;
+            font-weight: var(--font-weight-regular);
+          }
 
-          & > div.stat {
-            display: flex;
-            align-items: baseline;
-            gap: 6px;
-            font-family: var(--font-family-mono);
-            font-size: var(--font-size-12);
-            letter-spacing: var(--font-tracking-wide);
-            line-height: var(--font-leading-normal);
-            text-transform: uppercase;
-            white-space: pre;
-
-            & > dt {
-              opacity: 0.65;
-              font-weight: var(--font-weight-regular);
-            }
-
-            & > dd {
-              font-weight: var(--font-weight-semibold);
-              font-variant-numeric: tabular-nums;
-            }
+          & > dd {
+            font-weight: var(--font-weight-semibold);
+            font-variant-numeric: tabular-nums;
           }
         }
       }
 
       @media screen and (width <= 560px) {
-        & > div.content {
+        dl.stats {
+          order: 3;
+          width: 100%;
           justify-content: center;
-          padding-inline: 20px;
-
-          & > dl.stats {
-            order: 3;
-            width: 100%;
-            justify-content: center;
-            margin-inline-end: 0;
-          }
+          margin-inline-end: 0;
         }
       }
     }

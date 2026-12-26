@@ -75,13 +75,13 @@ const resolvedLang: 'en' | 'es' = lang === 'es' ? 'es' : 'en';
 </html>
 
 <style>
-  body {
-    display: grid;
-    grid-template-rows: auto auto 1fr auto;
-    min-height: 100dvh;
-  }
+  @layer layout {
+    body {
+      min-height: 100dvh;
+    }
 
-  main {
-    min-height: 80dvh;
+    main {
+      min-height: 80dvh;
+    }
   }
 </style>
