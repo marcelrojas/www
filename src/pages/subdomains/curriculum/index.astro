@@ -15,13 +15,13 @@ import {
 } from '@src/types/consts';
 
 const {
-  title = `Curriculum Vitae — ${SITE_TITLE}`,
+  title = 'Curriculum Vitae',
   description = 'Curriculum Vitae of Marcel Rojas — Design Engineer, Full-Stack & Systems Developer, Hardware & Network Technician, Audio Producer, and Business Administrator.',
 } = Astro.props;
 ---
 
 <Layout
-  title={title}
+  title={`${title} — ${SITE_TITLE}`}
   description={description}
   lang="en"
   canonicalOrigin={SUBDOMAIN_CURRICULUM}

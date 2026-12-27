@@ -2,8 +2,9 @@
 import { getCollection, getEntry } from 'astro:content';
 import { Image } from 'astro:assets';
 import Layout from '@layouts/Layout.astro';
-import PageHeader from '@components/PageHeader.astro';
+import PageHeading from '@components/PageHeading.astro';
 import FormattedDate from '@components/FormattedDate.astro';
+import { SITE_TITLE } from '@src/types/consts';
 
 const posts = (await getCollection('portfolio', ({ data }) => !data.draft)).sort(
   (a, b) => b.data.pubDate.valueOf() - a.data.pubDate.valueOf(),
@@ -11,16 +12,15 @@ const posts = (await getCollection('portfolio', ({ data }) => !data.draft)).sort
 
 const {
   title = 'Portfolio',
-  screen_title = 'Portfolio',
   description = 'Explore a curated showcase of my work, projects and achievements.',
 } = Astro.props;
 ---
 
 <Layout
-  title={title}
+  title={`${title} — ${SITE_TITLE}`}
   description={description}
 >
-  <PageHeader screen_title={screen_title} />
+  <PageHeading title={title} />
 
   <section id="gallery" aria-labelledby="gallery-heading">
     <h2 id="gallery-heading">Project gallery</h2>

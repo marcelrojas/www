@@ -1,24 +1,23 @@
 ---
 import Layout from '@layouts/Layout.astro';
 import Anchor from '@components/Anchor.astro';
-import PageHeader from '@components/PageHeader.astro';
+import PageHeading from '@components/PageHeading.astro';
 
-import { SUBDOMAIN_SOUND } from '@src/types/consts';
+import { SITE_TITLE, SUBDOMAIN_SOUND } from '@src/types/consts';
 
 const {
   title = 'Sound',
-  screen_title = 'Sound',
   description = 'Marcel Rojas as a musician and composer — releases, sound work, and where to listen.',
 } = Astro.props;
 ---
 
 <Layout
-  title={title}
+  title={`${title} — ${SITE_TITLE}`}
   description={description}
   canonicalOrigin={SUBDOMAIN_SOUND}
   hasAlternateLang={false}
 >
-  <PageHeader screen_title={screen_title} />
+  <PageHeading title={title} />
 
   <section class="showcase">
     <h2>Featured Tracks</h2>

@@ -1,6 +1,6 @@
 ---
 import Layout from '@layouts/Layout.astro';
-import PageHeader from '@components/PageHeader.astro';
+import PageHeading from '@components/PageHeading.astro';
 import Anchor from '@components/Anchor.astro';
 import Button from '@components/Button.astro';
 import {
@@ -15,44 +15,45 @@ import {
 
 const {
   encEmail = EMAIL,
-  screen_title = 'About',
   description = 'Multidisciplinary UI/UX Designer, Full-Stack & Systems Developer, Hardware & Network Technician, Audio Producer, and Business Administrator based in Anzoátegui, Venezuela.',
 } = Astro.props;
 ---
 
 <Layout
-  title={`${SITE_TITLE} — Design Engineer, Systems Developer & Administrator`}
+  title={`${SITE_TITLE} — UI/UX Designer, Frontend Developer & Administrator`}
   description={description}
   lang="en"
 >
-  <PageHeader screen_title={screen_title} />
+  <PageHeading title="About" />
 
-  <section aria-labelledby="about-heading">
-    <h2 id="about-heading" class="section-heading">About</h2>
-    <p>MARCELROJAS.NET is the online portfolio of Marcel Rojas, multidisciplinary freelance designer and frontend developer.</p>
-    <dl>
-      <dt>E-mail</dt>
-      <dd><Button id="clipboard-clipper" class="enc-email" type="button" data-enc={encEmail}>Copy email address</Button></dd>
-      <dt>Music</dt>
-      <dd><Anchor href={SUBDOMAIN_SOUND}>sound.marcelrojas.net</Anchor></dd>
-      <dt>Resources</dt>
-      <dd><Anchor href="/resources/">Resources</Anchor></dd>
-      <dt>Curriculum</dt>
-      <dd><Button as="button" type="button" command="show-modal" commandfor="cvDialog" class="audio_trigger">Review full CV</Button></dd>
-    </dl>
-  </section>
+  <div class="column">
+    <section aria-labelledby="about-heading">
+      <h2 id="about-heading" class="section-heading">About me</h2>
+      <p>MARCELROJAS.NET is the online portfolio of Marcel Rojas, multidisciplinary freelance designer and frontend developer.</p>
+      <dl>
+        <dt>E-mail</dt>
+        <dd><Button id="clipboard-clipper" class="enc-email" type="button" data-enc={encEmail}>Copy email address</Button></dd>
+        <dt>Music</dt>
+        <dd><Anchor href={SUBDOMAIN_SOUND}>sound.marcelrojas.net</Anchor></dd>
+        <dt>Resources</dt>
+        <dd><Anchor href="/resources/">Resources</Anchor></dd>
+        <dt>Curriculum</dt>
+        <dd><Button as="button" type="button" command="show-modal" commandfor="cvDialog" class="audio_trigger">Review full CV</Button></dd>
+      </dl>
+    </section>
 
-  <section aria-labelledby="services-heading" class="column-services">
-    <h2 id="services-heading" class="section-heading dotted-divider">Services</h2>
-    <p>
-      <Anchor href="/services/">Explore all my services &amp; see how I work →</Anchor> or <Anchor href={SOCIAL_CONTRA}>Hire me on Contra</Anchor>
-    </p>
-    <p>
-      Please fill the form.<br />
-      You must input your name and mail address.
-    </p>
-    <Button data-tally-open="OQX9r8" data-tally-layout="modal" data-tally-overlay="1" data-tally-form-events-forwarding="1" class="badge audio_trigger">Fill my form</Button>
-  </section>
+    <section aria-labelledby="services-heading" class="column-services">
+      <h2 id="services-heading" class="section-heading dotted-divider">Services</h2>
+      <p>
+        <Anchor href="/services/">Explore all my services &amp; see how I work →</Anchor> or <Anchor href={SOCIAL_CONTRA}>Hire me on Contra</Anchor>
+      </p>
+      <p>
+        Please fill the form.<br />
+        You must input your name and mail address.
+      </p>
+      <Button data-tally-open="OQX9r8" data-tally-layout="modal" data-tally-overlay="1" data-tally-form-events-forwarding="1" class="badge audio_trigger">Fill my form</Button>
+    </section>
+  </div>
 
   <section aria-labelledby="portfolio-heading" class="column-portfolio">
     <h2 id="portfolio-heading" class="section-heading dotted-divider">Portfolio</h2>
@@ -127,9 +128,9 @@ const {
           <h2>Technical Expertise</h2>
           <ul class="skills-list">
             <li><strong>Core Languages:</strong> JavaScript, TypeScript, HTML, CSS, C and C++, Python, Rust.</li>
-            <li><strong>Frameworks & Libraries:</strong> Astro, Svelte, React, Vue, Nuxt, SvelteKit, Tailwind CSS.</li>
-            <li><strong>Platforms & Cloud:</strong> Vercel, Cloudflare, GitHub, Netlify, Node.js (Hono, Fastify).</li>
-            <li><strong>Design & UI:</strong> Figma, Penpot, Spline, Rive, Webflow, Framer.</li>
+            <li><strong>Frameworks & Libraries:</strong> Astro, Remix, SvelteKit, Svelte, React, Tailwind CSS.</li>
+            <li><strong>Platforms & Cloud:</strong> Cloudflare, AWS Amplify, Vercel, Netlify, Node.js (Hono, Fastify), GitHub.</li>
+            <li><strong>Design & UI:</strong> Figma, Penpot, Spline, Rive, Framer, Webflow.</li>
           </ul>
         </section>
 
@@ -221,7 +222,7 @@ const {
           }
         }
 
-        & .cv-body {
+        & div.cv-body {
           display: flex;
           flex-direction: column;
           gap: 1.75rem;
@@ -239,37 +240,37 @@ const {
             font-size: 0.95rem;
             line-height: 1.6;
           }
+
+          & ul.skills-list {
+            display: flex;
+            flex-direction: column;
+            gap: 0.5rem;
+            font-size: 0.95rem;
+          }
+
+          & ul.experience-list {
+            display: flex;
+            flex-direction: column;
+            gap: 1.25rem;
+
+            & strong {
+              display: block;
+              font-size: 1rem;
+              margin-bottom: 0.25rem;
+            }
+          }
         }
       }
-    }
 
-    .skills-list {
-      display: flex;
-      flex-direction: column;
-      gap: 0.5rem;
-      font-size: 0.95rem;
-    }
-
-    .experience-list {
-      display: flex;
-      flex-direction: column;
-      gap: 1.25rem;
-
-      & strong {
-        display: block;
-        font-size: 1rem;
-        margin-bottom: 0.25rem;
+      & footer.cv-footer {
+        display: flex;
+        justify-content: flex-end;
+        gap: 1rem;
+        padding-top: 1rem;
       }
     }
 
-    .cv-footer {
-      display: flex;
-      justify-content: flex-end;
-      gap: 1rem;
-      padding-top: 1rem;
-    }
-
-    .section-heading {
+    h2.section-heading {
       font-size: 0.75rem;
       font-weight: 700;
       letter-spacing: 0.04em;

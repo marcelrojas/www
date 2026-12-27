@@ -1,0 +1,32 @@
+---
+const { title } = Astro.props;
+---
+
+<h1 id="PageHeading" class="sr-only">{title}</h1>
+
+<style>
+  h1#PageHeading {
+    --page-header-text-size: var(--font-size);
+    display: block;
+    margin-left: calc(var(--r-sk-sail) + var(--spacing-06));
+    margin-right: calc(var(--r-sk-sair) + var(--spacing-06));
+    padding-inline: 20px;
+    padding-block: 20px;
+    font-size: var(--page-header-text-size);
+    font-weight: var(--font-weight-ultrabold);
+    line-height: var(--font-leading-very-compact);
+    letter-spacing: var(--font-tracking-normal);
+    text-transform: uppercase;
+    user-select: none;
+    backface-visibility: hidden;
+    transform-style: preserve-3d;
+
+    @media screen and (width <= 480px) {
+      --font-size: var(--font-size-20);
+    }
+
+    @media screen and (width > 480px) {
+      --font-size: var(--font-size-24);
+    }
+  }
+</style>

@@ -1,17 +1,22 @@
 ---
 import Layout from '@layouts/Layout.astro';
-import PageHeader from '@components/PageHeader.astro';
+import PageHeading from '@components/PageHeading.astro';
 import Anchor from '@components/Anchor.astro';
 import { SITE_TITLE } from '@src/types/consts';
+
+const {
+  title = 'Offline',
+  description = 'Impressum page for Marcel Rojas website.',
+} = Astro.props;
 ---
 
 <Layout
-  title={`Offline — ${SITE_TITLE}`}
+  title={`${title} — ${SITE_TITLE}`}
   description="You appear to be offline. Previously visited pages remain available from cache."
   noindex
   hasAlternateLang={false}
 >
-  <PageHeader screen_title="Offline" />
+  <PageHeading title={title} />
   <section class="offline-notice">
     <h2>You're offline</h2>
     <p>This page hasn't been cached yet. Check your connection and try again, or return to the <Anchor href="/">home page</Anchor>.</p>

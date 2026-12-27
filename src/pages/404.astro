@@ -1,6 +1,7 @@
 ---
 import ErrorPage from '@layouts/ErrorPage.astro';
 import Anchor from '@components/Anchor.astro';
+import { SITE_TITLE } from '@src/types/consts';
 
 const {
   title = '404 - Not Found',
@@ -9,7 +10,7 @@ const {
 } = Astro.props;
 ---
 
-<ErrorPage title={title} description={description} lang={lang}>
+<ErrorPage title={`${title} — ${SITE_TITLE}`} description={description} lang={lang}>
   <h1>Error<br />404 / Not_Found</h1>
   <p>Error handling the page you’re looking for can’t be found.</p>
   <p class="action-message">Head <Anchor href="/">home</Anchor> or enjoy the view?</p>
